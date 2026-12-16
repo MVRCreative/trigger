@@ -214,15 +214,15 @@ L += [rect("F.Fab", 2.14, 3.11, 0.1), rect("F.CrtYd", 2.7, 3.7), rect("F.SilkS",
 write_fp("ADI_WLCSP-35_3.11x2.14mm_P0.4mm", L)
 
 # TAC5112 VQFN-24 4x4 with 4 grounded corner pads A1-A4. VERIFY vs TI RGE land pattern.
-L = fp_header("TI_VQFN-24-1EP_4x4mm_P0.5mm_CornerPins", "TI RGE0024R VQFN-24 4x4 0.5 mm, EP 2.1 mm, corner pins A1-A4. Per SLASF24A land pattern 4225246/A")
+L = fp_header("TI_VQFN-24-1EP_4x4mm_P0.5mm_CornerPins", "TI RGE0024R VQFN-24 4x4 0.5 mm, EP 2.1 mm, corner pins A1-A4. Based on SLASF24A 4225246/A; signal pads 0.7 mm, inner edge pulled to 1.5 mm so adjacent sides do not touch at the corners")
 n = 1
 for side in range(4):
     for k in range(6):
         t = (k - 2.5) * 0.5
-        if side == 0: x, y, w, h = -1.6, t, 0.6, 0.24        # pins 1-6 left, top to bottom
-        elif side == 1: x, y, w, h = t, 1.6, 0.24, 0.6        # pins 7-12 bottom, left to right
-        elif side == 2: x, y, w, h = 1.6, -t, 0.6, 0.24       # pins 13-18 right, bottom to top
-        else: x, y, w, h = -t, -1.6, 0.24, 0.6                 # pins 19-24 top, right to left
+        if side == 0: x, y, w, h = -1.85, t, 0.7, 0.24        # pins 1-6 left, top to bottom
+        elif side == 1: x, y, w, h = t, 1.85, 0.24, 0.7        # pins 7-12 bottom, left to right
+        elif side == 2: x, y, w, h = 1.85, -t, 0.7, 0.24       # pins 13-18 right, bottom to top
+        else: x, y, w, h = -t, -1.85, 0.24, 0.7                 # pins 19-24 top, right to left
         L.append(f'  (pad "{n}" smd roundrect (at {x:.3f} {y:.3f}) (size {w} {h}) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))')
         n += 1
 for name, (x, y) in {"A1": (-1.6, -1.6), "A2": (-1.6, 1.6), "A3": (1.6, 1.6), "A4": (1.6, -1.6)}.items():

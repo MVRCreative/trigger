@@ -76,6 +76,18 @@ Flex I/O (P1_3 to P1_7, P15_0) is unused, so VDD_IO_FLEX is left floating. MIPI 
 5. **RF test point:** Alif uses a U.FL switch (MM8130-2600) between the two matching networks. It is left out here to save space. Add a test pad or the switch if you plan to do conducted RF testing.
 6. Firmware notes: set TAC5112 MICBIAS to 2.75 V before enabling the mic path; enable +3V3_USB only after boot; the flex I/O rail is unused.
 
+## Layout status (first pass, Dec 16)
+
+- The board is 70 x 20 mm with 4 layers. Layer 2 is a solid GND pour. Rules use JLCPCB 4-layer limits: 0.1 mm track and space, 0.3/0.15 mm vias. Escaping the BGA needs via-in-pad.
+- The antenna sits across the left short edge. The first 5 mm of the board is a no-copper rule area on all layers.
+- The RF match runs in a straight line from the Balletto toward the antenna.
+- The Balletto sits near the left end, with its crystals and buck inductor next to it.
+- The codec, ADPD4100 and mic are in the middle. The PMIC and USB-C are at the right end.
+- The IR and audio connectors are on the top edge, and the knob/LED connector is on the bottom edge.
+- The flash, battery connector, TC2030 programming pads, UART header and wake button are on the back.
+- KiCad 9 DRC finds 0 errors apart from the 304 unrouted connections.
+- **Next steps:** move parts by hand to tighten the decoupling caps around the Balletto and PMIC, then route. Do the 50 ohm RF line, USB pair and BGA escape by hand. An autorouter (Freerouting or Quilter) can handle the rest.
+
 ## Sources
 
 - Alif ADTS0009 v1.9 (Balletto B1 datasheet) and AAPN0041 v1.4 (PCB layout guidelines)
