@@ -55,17 +55,26 @@ Flex I/O (P1_3 to P1_7, P15_0) is unused, so VDD_IO_FLEX is left floating. MIPI 
 | J3 | TC2030 | SWD: 1V8, SWDIO, NSRST, SWCLK, GND |
 | J4 | 3 | SEUART: TX, RX, GND |
 
-## Open items (must close before ordering boards)
+## Open items
 
-1. **Footprints to verify against vendor drawings:** Balletto FBGA120 pad size, ADPD4100 WLCSP ball orientation, TAC5112 corner pads and exposed pad, IM70A135 (current footprint is a placeholder), Johanson antenna (KiCad has the 2450AT43F0100 footprint, not the A100).
-2. **ADPD4100 ball map** was taken from the datasheet through a text extraction tool; confirm every ball against the datasheet's pin configuration figure.
-3. **RF matching values:** copy from Alif DK-B1 schematic 220-00315-D and Johanson's matching note.
-4. **Crystals:** confirm the 38.4 MHz part (Abracon ABM11W candidate) and choose a 6 pF 32.768 kHz part; or copy both from the DK-B1 BOM.
-5. **nPM1300:** confirm handling of unused load switch 2 pins, and capacitor values against Nordic's QFN32 reference schematic.
-6. **Balletto USB_VBUS** sense through 10 k: confirm with Alif.
-7. **ADPD LED reservoir capacitor:** size with the datasheet's Equation 1 once LED current and pulse width are chosen.
-8. **Phantom-power protection** on the XLR carrier (63 to 100 V DC-blocking caps plus clamps).
-9. Firmware notes: set TAC5112 MICBIAS to 2.75 V before enabling the mic path; enable +3V3_USB only after boot; the flex I/O rail is unused.
+### Closed (Dec 16)
+- **Balletto FBGA120 footprint:** checked against ADTS0009 v1.9 Fig 6-6 (13x13 grid, 0.5 mm pitch, ball 0.25 mm nominal, body 6.6 mm). 0.25 mm NSMD pads kept.
+- **TAC5112 footprint:** corrected to TI land pattern 4225246/A. The thermal pad is 2.1 mm (it was 2.7 mm). Signal pads are 0.6 x 0.24 mm and corner pads 0.25 mm square, all at 1.6 mm from centre. There are now four paste windows on the thermal pad.
+- **IM70A135 mic footprint:** the placeholder is replaced with Infineon Fig 13 (four 0.75 x 0.54 mm pads, a GND ring with 1.725 mm OD and 0.985 mm ID, a three-segment stencil, and a 0.6 mm sound port hole).
+- **ADPD4100 ball map:** a second independent read of ADI Table 12 matches the symbol ball for ball.
+- **RF matching:** values copied from Alif AAPN0041 v1.4 Fig 12B (DK-B1 rev D, low-power mode): C29 16 pF series, C30 DNI, L3 3.7 nH, C31 1.2 pF shunt, L4 4.0 nH, L5 13 nH shunt, C32 1.2 pF series, C33 DNI. All parts are 0201 on a 50 ohm line. The antenna-side L5/C32/C33 must be retuned on the real board with a VNA.
+- **Antenna:** kept the Johanson 2450AT43A100 (7.0 x 2.0 x 0.8 mm), the antenna on Alif's DK-B1. It now has its own footprint.
+- **Crystals:** 38.4 MHz is Abracon ABM11W-38.4000MHZ-6-D1X-T3 (2016, 6 pF, ±10 ppm, 40 ohm). 32.768 kHz is ECS-327-6-12R-TR (2012, 6 pF, ±20 ppm, 70 kohm). Both match AAPN0041 §6.3.
+- **nPM1300 passives:** checked against Nordic reference Configuration 2 BOM (VBUS 1 µF/25 V, 10 µF on VSYS/VBAT/VOUT, 2.2 µH ≤400 mΩ, 2.2 µF on LSOUT, 100 nF on VDDIO). They match or exceed it.
+- **ADPD LED reservoir:** 22 µF on VLED. Three LEDs at 100 mA for back-to-back 2 µs pulses draw about 0.6 µC, which sags the rail by under 30 mV. That's adequate.
+
+### Still open
+1. **Antenna pads:** the 1.25 x 2.0 mm pads at 5.5 mm inner spacing were read from Johanson's evaluation-board drawing. Check them against the PDF drawing before fab. Keep a no-copper zone on all layers under and around the antenna.
+2. **nPM1300 unused load switch 2:** LSIN2/LSOUT2 are left open. Confirm against the Nordic QFN32 reference schematic image.
+3. **Balletto USB_VBUS** sense through 10 k: confirm with Alif.
+4. **Phantom-power protection** on the XLR carrier (63 to 100 V DC-blocking caps plus clamps).
+5. **RF test point:** Alif uses a U.FL switch (MM8130-2600) between the two matching networks. It is left out here to save space. Add a test pad or the switch if you plan to do conducted RF testing.
+6. Firmware notes: set TAC5112 MICBIAS to 2.75 V before enabling the mic path; enable +3V3_USB only after boot; the flex I/O rail is unused.
 
 ## Sources
 

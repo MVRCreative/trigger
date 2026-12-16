@@ -328,9 +328,9 @@
   (symbol "2450AT43A100" (in_bom yes) (on_board yes)
     (property "Reference" "AE" (at 0 5.08 0) (effects (font (size 1.27 1.27))))
     (property "Value" "2450AT43A100" (at 0 -5.08 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "RF_Antenna:Johanson_2450AT43F0100" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "https://www.johansontechnology.com" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Description" "Johanson 2.45 GHz chip antenna (footprint VERIFY vs 2450AT43A100 drawing)" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "trigger:Johanson_2450AT43A100_7.0x2.0mm" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://www.johansontechnology.com/docs/3798/Antenna-2450AT43A0100001E-Rev3.0.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Description" "Johanson 2450AT43A100 2.45 GHz chip antenna, 7.0x2.0x0.8 mm (as on Alif DK-B1)" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "2450AT43A100_0_1" (rectangle (start -7.62 2.54) (end 7.62 -2.54) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "2450AT43A100_1_1"
       (pin passive line (at -12.70 0.00 0) (length 5.08) (name "FEED" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))

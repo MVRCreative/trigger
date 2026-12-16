@@ -1,5 +1,5 @@
 (footprint "Alif_FBGA120_6.6x6.6mm_P0.5mm" (version 20221018) (generator trigger_gen_lib) (layer "F.Cu")
-  (descr "Alif Balletto B1 FBGA120, 0.5 mm pitch, NSMD 0.25 mm pads. VERIFY vs ADTS0009 Fig 6-6")
+  (descr "Alif Balletto B1 FBGA120, 0.5 mm pitch, NSMD 0.25 mm pads (ball 0.25 nom). Checked vs ADTS0009 v1.9 Fig 6-6")
   (attr smd)
   (fp_text reference "REF**" (at 0 -4) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
   (fp_text value "Alif_FBGA120_6.6x6.6mm_P0.5mm" (at 0 4) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))

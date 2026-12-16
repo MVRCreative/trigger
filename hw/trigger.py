@@ -224,31 +224,39 @@ u["POR_N"] += por_n
 R("100k", por_n, v1v8)
 
 # Crystals: 38.4 MHz and 32.768 kHz, 6 pF load, no external load caps (internal trim)
-y1 = Part("Device", "Crystal_GND24", ref="Y1", value="38.4MHz 6pF ABM11W-38.4000MHZ-6-D1X-T3 (VERIFY)",
+y1 = Part("Device", "Crystal_GND24", ref="Y1", value="38.4MHz 6pF ABM11W-38.4000MHZ-6-D1X-T3",
           footprint="Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm")
 y1[1] += u["HFXO_P"]
 y1[3] += u["HFXO_N"]
 y1[2] += gnd
 y1[4] += gnd
-y2 = Part("Device", "Crystal", ref="Y2", value="32.768kHz 6pF (VERIFY part)", footprint="Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm")
+y2 = Part("Device", "Crystal", ref="Y2", value="32.768kHz 6pF ECS-327-6-12R-TR", footprint="Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm")
 y2[1] += u["LFXO_P"]
 y2[2] += u["LFXO_N"]
 
-# RF: low-power mode on RFIO_TRX; universal pi matches at MCU and at antenna (values from DK-B1 220-00315-D)
-rf0, rf1, rf2 = Net("RF_MCU"), Net("RF_LINE"), Net("RF_ANT")
-u["RFIO_TRX"] += rf0
-C("DNP shunt", rf0, note="MCU match shunt, value TBD from DK-B1")
-L_m = Part("Device", "L_Small", value="0R/TBD", footprint="Inductor_SMD:L_0402_1005Metric")
-L_m[1] += rf0
-L_m[2] += rf1
-C("DNP shunt", rf1, note="MCU match shunt, value TBD")
-C("DNP shunt", rf1, note="Antenna match shunt, value TBD from Johanson")
-L_a = Part("Device", "L_Small", value="0R/TBD", footprint="Inductor_SMD:L_0402_1005Metric")
-L_a[1] += rf1
-L_a[2] += rf2
-C("DNP shunt", rf2, note="Antenna match shunt")
+# RF: low-power mode on RFIO_TRX (HPTX left floating). Values copied from Alif AAPN0041 v1.4
+# Figure 12B (DK-B1 220-00315-D): C29 16p series, C30 DNI shunt, L3 3n7, C31 1p2 shunt, L4 4n0,
+# [U.FL switch omitted], L5 13n shunt, C32 1p2 series, C33 DNI shunt, antenna 2450AT43A100. All 0201, 50 ohm line.
+C0201, L0201 = "Capacitor_SMD:C_0201_0603Metric", "Inductor_SMD:L_0201_0603Metric"
+def Lr(value, a, b, note=""):
+    l = Part("Device", "L_Small", value=value, footprint=L0201)
+    if note:
+        l.fields["Note"] = note
+    l[1] += a
+    l[2] += b
+    return l
+rf_pin, rf0, rf1, rf2, rf3 = Net("RFIO_TRX"), Net("RF_A"), Net("RF_B"), Net("RF_C"), Net("RF_ANT")
+u["RFIO_TRX"] += rf_pin
+C("16pF 1%", rf_pin, rf0, fp=C0201, note="C29: DC block (AAPN0041 Fig 12B)")
+C("DNP", rf0, fp=C0201, note="C30: DNI shunt (AAPN0041 Fig 12B)")
+Lr("3.7nH 0.1nH", rf0, rf1, note="L3 (AAPN0041 Fig 12B)")
+C("1.2pF 0.1pF", rf1, fp=C0201, note="C31 shunt (AAPN0041 Fig 12B)")
+Lr("4.0nH 0.1nH", rf1, rf2, note="L4 (AAPN0041 Fig 12B)")
+Lr("13nH 3%", rf2, gnd, note="L5 antenna match shunt (AAPN0041 Fig 12B); retune on final board")
+C("1.2pF 0.1pF", rf2, rf3, fp=C0201, note="C32 antenna match series; retune on final board")
+C("DNP", rf3, fp=C0201, note="C33: antenna match shunt, tune on final board")
 ant = Part(TRG, "2450AT43A100", ref="AE1")
-ant["FEED"] += rf2
+ant["FEED"] += rf3
 ant["NC"] += NC
 
 # USB device

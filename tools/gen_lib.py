@@ -167,8 +167,8 @@ symbols.append(sym("STM1061N17WX6F", "U", sup_l, sup_r, "Package_TO_SOT_SMD:SOT-
 # --- Johanson 2450AT43A100 chip antenna (2 terminals: feed, NC/mount)
 ant_l = [P(1, "FEED", "passive")]
 ant_r = [P(2, "NC", "passive")]
-symbols.append(sym("2450AT43A100", "AE", ant_l, ant_r, "RF_Antenna:Johanson_2450AT43F0100",
-                   "https://www.johansontechnology.com", "Johanson 2.45 GHz chip antenna (footprint VERIFY vs 2450AT43A100 drawing)"))
+symbols.append(sym("2450AT43A100", "AE", ant_l, ant_r, "trigger:Johanson_2450AT43A100_7.0x2.0mm",
+                   "https://www.johansontechnology.com/docs/3798/Antenna-2450AT43A0100001E-Rev3.0.pdf", "Johanson 2450AT43A100 2.45 GHz chip antenna, 7.0x2.0x0.8 mm (as on Alif DK-B1)"))
 
 with open(os.path.join(LIB, "trigger.kicad_sym"), "w") as f:
     f.write("(kicad_symbol_lib (version 20220914) (generator trigger_gen_lib)\n")
@@ -195,7 +195,7 @@ def write_fp(name, lines):
 
 # Balletto FBGA120: 13x13 grid, 0.5 mm pitch, 6.6 x 6.6 mm body, depopulated per ball map.
 rows = "ABCDEFGHJKLMN"  # 13 rows (Alif skips I)
-L = fp_header("Alif_FBGA120_6.6x6.6mm_P0.5mm", "Alif Balletto B1 FBGA120, 0.5 mm pitch, NSMD 0.25 mm pads. VERIFY vs ADTS0009 Fig 6-6")
+L = fp_header("Alif_FBGA120_6.6x6.6mm_P0.5mm", "Alif Balletto B1 FBGA120, 0.5 mm pitch, NSMD 0.25 mm pads (ball 0.25 nom). Checked vs ADTS0009 v1.9 Fig 6-6")
 for b in balls:
     r = rows.index(b[0]); c = int(b[1:]) - 1
     x = (c - 6) * 0.5; y = (r - 6) * 0.5
@@ -214,30 +214,55 @@ L += [rect("F.Fab", 2.14, 3.11, 0.1), rect("F.CrtYd", 2.7, 3.7), rect("F.SilkS",
 write_fp("ADI_WLCSP-35_3.11x2.14mm_P0.4mm", L)
 
 # TAC5112 VQFN-24 4x4 with 4 grounded corner pads A1-A4. VERIFY vs TI RGE land pattern.
-L = fp_header("TI_VQFN-24-1EP_4x4mm_P0.5mm_CornerPins", "TI RGE VQFN-24 4x4 0.5 mm, EP 2.7 mm, corner pins A1-A4. VERIFY vs TI land pattern")
+L = fp_header("TI_VQFN-24-1EP_4x4mm_P0.5mm_CornerPins", "TI RGE0024R VQFN-24 4x4 0.5 mm, EP 2.1 mm, corner pins A1-A4. Per SLASF24A land pattern 4225246/A")
 n = 1
 for side in range(4):
     for k in range(6):
         t = (k - 2.5) * 0.5
-        if side == 0: x, y, w, h = -1.95, t, 0.8, 0.25        # pins 1-6 left, top to bottom
-        elif side == 1: x, y, w, h = t, 1.95, 0.25, 0.8        # pins 7-12 bottom, left to right
-        elif side == 2: x, y, w, h = 1.95, -t, 0.8, 0.25       # pins 13-18 right, bottom to top
-        else: x, y, w, h = -t, -1.95, 0.25, 0.8                 # pins 19-24 top, right to left
+        if side == 0: x, y, w, h = -1.6, t, 0.6, 0.24        # pins 1-6 left, top to bottom
+        elif side == 1: x, y, w, h = t, 1.6, 0.24, 0.6        # pins 7-12 bottom, left to right
+        elif side == 2: x, y, w, h = 1.6, -t, 0.6, 0.24       # pins 13-18 right, bottom to top
+        else: x, y, w, h = -t, -1.6, 0.24, 0.6                 # pins 19-24 top, right to left
         L.append(f'  (pad "{n}" smd roundrect (at {x:.3f} {y:.3f}) (size {w} {h}) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))')
         n += 1
-for name, (x, y) in {"A1": (-1.9, -1.9), "A2": (-1.9, 1.9), "A3": (1.9, 1.9), "A4": (1.9, -1.9)}.items():
-    L.append(f'  (pad "{name}" smd rect (at {x} {y}) (size 0.3 0.3) (layers "F.Cu" "F.Paste" "F.Mask"))')
-L.append('  (pad "25" smd rect (at 0 0) (size 2.7 2.7) (layers "F.Cu" "F.Mask"))')
+for name, (x, y) in {"A1": (-1.6, -1.6), "A2": (-1.6, 1.6), "A3": (1.6, 1.6), "A4": (1.6, -1.6)}.items():
+    L.append(f'  (pad "{name}" smd rect (at {x} {y}) (size 0.25 0.25) (layers "F.Cu" "F.Paste" "F.Mask"))')
+L.append('  (pad "25" smd rect (at 0 0) (size 2.1 2.1) (layers "F.Cu" "F.Mask"))')
+for px in (-0.5, 0.5):
+    for py in (-0.5, 0.5):
+        L.append(f'  (pad "25" smd rect (at {px} {py}) (size 0.85 0.85) (layers "F.Paste"))')
 L += [rect("F.Fab", 4, 4, 0.1), rect("F.CrtYd", 4.9, 4.9)]
 write_fp("TI_VQFN-24-1EP_4x4mm_P0.5mm_CornerPins", L)
 
-# IM70A135 PG-TLGA-5-5 placeholder. Pads MUST be redrawn from Infineon Figure 13.
-L = fp_header("Infineon_PG-TLGA-5-5_3.5x2.65mm", "PLACEHOLDER, DO NOT FAB: redraw pads from Infineon IM70A135 Fig 13; 0.6 mm sound port")
-for num, (x, y) in {"1": (-1.2, -0.75), "2": (-1.2, 0.75), "3": (1.2, -0.75), "4": (1.2, 0.75), "5": (0, 0.9)}.items():
-    L.append(f'  (pad "{num}" smd rect (at {x} {y}) (size 0.6 0.5) (layers "F.Cu" "F.Paste" "F.Mask"))')
-L.append('  (pad "" np_thru_hole circle (at 0 -0.3) (size 0.6 0.6) (drill 0.6) (layers "*.Cu" "*.Mask"))')
-L += [rect("F.Fab", 3.5, 2.65, 0.1), rect("F.CrtYd", 4.0, 3.2),
-      '  (fp_text user "VERIFY PADS" (at 0 2.2) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.08))))']
+# IM70A135 PG-TLGA-5-5, per Infineon datasheet v1.00 Fig 12/13. Origin = sound port centre, top view.
+import math
+L = fp_header("Infineon_PG-TLGA-5-5_3.5x2.65mm", "IM70A135V01 PG-TLGA-5-5, NSMD pads, 0.6 mm sound port. Per Infineon datasheet v1.00 Fig 13")
+for num, (x, y) in {"1": (-0.838, 2.074), "2": (-0.838, 1.252), "3": (0.838, 2.074), "4": (0.838, 1.252)}.items():
+    L.append(f'  (pad "{num}" smd roundrect (at {x} {y}) (size 0.75 0.54) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.18))')
+    L.append(f'  (pad "{num}" smd roundrect (at {x} {y}) (size 0.63 0.47) (layers "F.Paste") (roundrect_rratio 0.2))')
+# pad 5: GND ring, copper OD 1.725 / ID 0.985
+L.append('  (pad "5" smd custom (at 0 0.6775) (size 0.3 0.3) (layers "F.Cu" "F.Mask") (options (clearance outline) (anchor circle))'
+         ' (primitives (gr_circle (center 0 -0.6775) (end 0.6775 -0.6775) (width 0.37) (fill none))))')
+# stencil: three arc segments, R0.54..R0.83, ~110 deg each (primitives are relative to the pad anchor)
+for k in range(3):
+    a0 = math.radians(90 + 120 * k - 55); a1 = math.radians(90 + 120 * k + 55); am = (a0 + a1) / 2; r = 0.685
+    ax, ay = r * math.cos(am), -r * math.sin(am)
+    pt = lambda a: f"{r*math.cos(a)-ax:.4f} {-r*math.sin(a)-ay:.4f}"
+    L.append(f'  (pad "5" smd custom (at {ax:.4f} {ay:.4f}) (size 0.1 0.1) (layers "F.Paste") (options (clearance outline) (anchor circle))'
+             f' (primitives (gr_arc (start {pt(a0)}) (mid {pt(am)}) (end {pt(a1)}) (width 0.29))))')
+L.append('  (pad "" np_thru_hole circle (at 0 0) (size 0.6 0.6) (drill 0.6) (layers "*.Cu" "*.Mask"))')
+L += ['  (fp_rect (start -1.325 -1.04) (end 1.325 2.46) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))',
+      '  (fp_rect (start -1.575 -1.29) (end 1.575 2.71) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))',
+      '  (fp_circle (center -1.6 2.6) (end -1.5 2.6) (stroke (width 0.2) (type solid)) (fill solid) (layer "F.SilkS"))']
 write_fp("Infineon_PG-TLGA-5-5_3.5x2.65mm", L)
+
+# Johanson 2450AT43A100: 7.0 x 2.0 x 0.8 mm, 0.5 mm terminals; pin 1 feed, pin 2 NC (solder for anchoring).
+# Pads 1.25 x 2.0 at 5.5 mm inner / 8.0 mm outer spacing, read from Johanson layout drawing (VERIFY vs PDF).
+L = fp_header("Johanson_2450AT43A100_7.0x2.0mm", "Johanson 2450AT43A100 chip antenna 7x2 mm. Pads inferred from Johanson EVB layout, VERIFY. No copper any layer under/around antenna")
+L.append('  (pad "1" smd rect (at -3.375 0) (size 1.25 2.0) (layers "F.Cu" "F.Paste" "F.Mask"))')
+L.append('  (pad "2" smd rect (at 3.375 0) (size 1.25 2.0) (layers "F.Cu" "F.Paste" "F.Mask"))')
+L += [rect("F.Fab", 7.0, 2.0, 0.1), rect("F.CrtYd", 8.5, 2.5),
+      '  (fp_text user "FEED" (at -3.375 -1.5) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.08))))']
+write_fp("Johanson_2450AT43A100_7.0x2.0mm", L)
 
 print("symbols:", len(symbols), "footprints:", len(os.listdir(PRETTY)))
