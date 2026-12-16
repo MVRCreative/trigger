@@ -18,7 +18,7 @@ Source of truth is `hw/trigger.py` (SKiDL). It generates `hw/trigger.net` (KiCad
 | +0V8_CORE | Balletto internal buck (VSW, 2.2 uH DFE252012F) | VDD_CORE_0V8, VDD_LNAPA_0V8 (ferrite + 1 R), VDD_SX_0V8 (10 R) | AAPN0041 4.1 |
 | MICBIAS | TAC5112 MICBIAS, set to 2.75 V | IM70A135 VDD | Mic VDD max is 3.0 V, so it can't sit on +3V3 |
 
-Reset: STM1061N17 on VDD_MAIN drives POR_N (AAPN0041 section 5, mandatory). NSRST 20 k and POR_N 100 k pull-ups, SEUART_RX 100 k pull-up.
+Reset: TI TPS389001 (WSON-6) on +1V8 drives POR_N (AAPN0041 section 5, mandatory). A 464k/1M 0.1 % divider sets the trip at about 1.68 V falling (1.666 to 1.701 V worst case), so reset asserts before the 1.65 V limit in ADTS0009 and releases by 1.715 V. MR is tied high and CT is open (about 25 µs delay). NSRST 20 k and POR_N 100 k pull-ups, SEUART_RX 100 k pull-up.
 
 ## Balletto B1 pin map (FBGA120)
 
@@ -42,18 +42,25 @@ Reset: STM1061N17 on VDD_MAIN drives POR_N (AAPN0041 section 5, mandatory). NSRS
 | USB | USB_DP (A8), USB_DM (B8), USB_REXT (B9) 200 R 1 % | | USB-C via USBLC6-2 |
 | BLE | RFIO_TRX (C1), low-power mode | | Pi matches at MCU and antenna, Johanson 2450AT43A100 |
 
-Flex I/O (P1_3 to P1_7, P15_0) is unused, so VDD_IO_FLEX is left floating. MIPI is unused and its pins are left floating per AAPN0041. TEST (H7) is grounded; AMUX_P (C2) goes to ground through 0 R.
+Flex I/O (P1_3 to P1_7, P15_0) is unused, but VDD_IO_FLEX is tied to +1V8 with 100 nF (ADTS0009 note 3). VDD_TRX_0V8 is fed from VREG_CORE_0V8 through 0 R (ADTS0009; AAPN0041 shows it DNI). VREG_DIG_1V8 has 10 R in series with 1 µF and VREG_LP_1V8 has 1 µF (ADTS0009 notes 4 and 6). MIPI is unused and its pins are left floating per AAPN0041. TEST (H7) is grounded; AMUX_P (C2) goes to ground through 0 R.
 
-## Carrier connectors (rev 0: JST-SH 1.0 mm)
+## Pigtail connectors (rev 0: JST GH 1.25 mm, latching)
+
+Everything that leaves the board plugs into a white latching JST GH header (SM0xB-GHS-TB), so the XLR jack, the sensor heads, the knob and the battery can move around the enclosure on short pigtails.
 
 | Ref | Pins | Contents |
 | --- | --- | --- |
 | J2 | 3 | Battery: 1 VBAT+, 2 GND, 3 NTC |
-| J5 | 6 | Audio: OUT1P, OUT1M, GND, OUT2P, OUT2M, GND (47 R build-out on board; phantom protection goes on the carrier next to the XLR) |
-| J6 | 8 | IR heads: VLED, IR1 LED cathode, IR1 PD anode, IR2 LED cathode, IR2 PD anode, IR3 LED cathode, IR3 PD anode, PD bias (VC1) |
-| J7 | 8 | UI: ENC_A, ENC_B, ENC_SW, LED_DIN, PMIC LED1, PMIC LED2, VSYS, GND |
+| J5 | 3 | XLR out: 1 GND/shield, 2 HOT, 3 COLD (numbered like the XLR). Phantom protection is on this board. |
+| J6, J8, J9 | 5 each | IR heads rim, centre, spare: 1 VLED, 2 LED cathode, 3 photodiode anode, 4 PD bias (VC1), 5 GND |
+| J10 | 4 | Off-board mic option: MICBIAS, MIC+, MIC−, GND (fit either MK1 or this) |
+| J7 | 8 | Knob and LEDs: ENC_A, ENC_B, ENC_SW, LED_DIN, PMIC LED1, PMIC LED2, VSYS_UI (fused), GND |
 | J3 | TC2030 | SWD: 1V8, SWDIO, NSRST, SWCLK, GND |
 | J4 | 3 | SEUART: TX, RX, GND |
+
+Off-board power is protected. VLED comes from nPM1300 load switch 2 (battery in, off in standby) through a 50 mA PTC, and the 22 µF reservoir supplies the LED pulses. VSYS to the knob goes through a 200 mA PTC.
+
+XLR output chain per leg: codec → 47 R → BAT54S clamp → 22 R pulse-rated → BAV99 surge clamp → 2 x 10 µF/100 V → 58 V TVS and 1 M bleed → J5. A 3.6 V TVS on CODEC_AVDD absorbs the charge the clamps dump into the rail when phantom is switched on.
 
 ## Open items
 
@@ -70,9 +77,9 @@ Flex I/O (P1_3 to P1_7, P15_0) is unused, so VDD_IO_FLEX is left floating. MIPI 
 
 ### Still open
 1. **Antenna pads:** the 1.25 x 2.0 mm pads at 5.5 mm inner spacing were read from Johanson's evaluation-board drawing. Check them against the PDF drawing before fab. Keep a no-copper zone on all layers under and around the antenna.
-2. **nPM1300 unused load switch 2:** LSIN2/LSOUT2 are left open. Confirm against the Nordic QFN32 reference schematic image.
-3. **Balletto USB_VBUS** sense through 10 k: confirm with Alif.
-4. **Phantom-power protection** on the XLR carrier (63 to 100 V DC-blocking caps plus clamps).
+2. **Phantom block caps:** still 2 x 10 µF/100 V X7R 1210 per leg. Electrolytic or polymer 47 to 100 µF/63 V parts sound better and aren't microphonic, but each is about 6.3 mm across. They could go on the XLR pigtail end instead. Decide once the enclosure exists.
+3. **Balletto USB_VBUS** is now sensed from +3V3_USB through 1 k. Firmware must turn LS1 on from the nPM1300 VBUS interrupt.
+4. **IR head architecture:** keep the photodiode on a long analog pigtail, or move the ADPD onto each head (stress test #6).
 5. **RF test point:** Alif uses a U.FL switch (MM8130-2600) between the two matching networks. It is left out here to save space. Add a test pad or the switch if you plan to do conducted RF testing.
 6. Firmware notes: set TAC5112 MICBIAS to 2.75 V before enabling the mic path; enable +3V3_USB only after boot; the flex I/O rail is unused.
 

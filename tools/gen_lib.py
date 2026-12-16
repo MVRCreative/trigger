@@ -158,11 +158,11 @@ symbols.append(sym("IM70A135V01", "MK", mic_l, mic_r, "trigger:Infineon_PG-TLGA-
                    "https://www.infineon.com/dgdl/Infineon-IM70A135-DataSheet-v01_00-EN.pdf",
                    "Infineon IM70A135 analog differential MEMS mic, 135 dB SPL AOP"))
 
-# --- ST STM1061N17WX6F SOT23-3 (datasheet Figure 3)
-sup_l = [P(3, "VCC", "power_in"), P(2, "VSS", "power_in")]
-sup_r = [P(1, "OUT", "open_collector")]
-symbols.append(sym("STM1061N17WX6F", "U", sup_l, sup_r, "Package_TO_SOT_SMD:SOT-23-3",
-                   "https://www.st.com/resource/en/datasheet/stm1061.pdf", "ST STM1061 1.7 V voltage detector, open drain"))
+# --- TI TPS389001DSER adjustable supervisor, WSON-6 1.5x1.5 (datasheet pin table, DSE)
+sup_l = [P(4, "VDD", "power_in"), P(1, "SENSE", "input"), P(3, "~{MR}", "input"), P(5, "CT", "passive"), P(2, "GND", "power_in")]
+sup_r = [P(6, "~{RESET}", "open_collector")]
+symbols.append(sym("TPS389001DSER", "U", sup_l, sup_r, "Package_SON:WSON-6_1.5x1.5mm_P0.5mm",
+                   "https://www.ti.com/lit/ds/symlink/tps3890.pdf", "TI TPS3890 adjustable supervisor, 1.15 V SENSE, +-1%, open-drain RESET"))
 
 # --- Johanson 2450AT43A100 chip antenna (2 terminals: feed, NC/mount)
 ant_l = [P(1, "FEED", "passive")]

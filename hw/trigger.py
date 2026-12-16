@@ -119,7 +119,11 @@ R("330k 1%", pm["VSET2"], gnd, note="BUCK2 = 3.3 V (dropout below ~3.4 V battery
 pm["LSIN1/VINLDO1"] += v3v3
 pm["LSOUT1/VOUTLDO1"] += v3v3_usb
 C("2.2u", v3v3_usb, fp=C0603)
-nc(pm["LSIN2/VINLDO2"], pm["LSOUT2/VOUTLDO2"])   # VERIFY Nordic guidance for unused LS2
+# LS2 switches the IR-head LED supply so the off-board heads can be powered down completely
+vled_sw = Net("VLED_SW")
+pm["LSIN2/VINLDO2"] += vbat
+pm["LSOUT2/VOUTLDO2"] += vled_sw
+C("1u", vbat, note="LS2 input")
 
 pm["VDDIO"] += v1v8
 C("100n", v1v8)
@@ -149,7 +153,7 @@ pm["LED2"] += led2
 
 # Battery connector: 1 VBAT+, 2 GND, 3 NTC (10k 3380K in pack)
 j_bat = Part("Connector_Generic_MountingPin", "Conn_01x03_MountingPin", ref="J2", value="BATTERY",
-             footprint="Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal")
+             footprint="Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal")
 j_bat[1] += vbat
 j_bat[2] += gnd
 j_bat[3] += ntc
@@ -168,7 +172,8 @@ C("1u X7R", u["VDD_MAIN"], note="VDD_MAIN")
 C("100n X7R", u["VDD_BUCK"], note="VDD_BUCK")
 C("10u X5R", u["VDD_BUCK"], fp=C0603, note="VDD_BUCK bulk")
 C("100n X7R", u["VDD_IO_1V8"], note="VDD_IO_1V8")
-nc(u["VDD_IO_FLEX"])   # flex I/O (P1_3-P1_7, P15_0) unused: leave floating (AAPN0041 4.2)
+u["VDD_IO_FLEX"] += v1v8   # ADTS0009 note 3: tie to VDD_IO_1V8 in 1.8 V mode
+C("100n X7R", u["VDD_IO_FLEX"], note="VDD_IO_FLEX")
 
 # Internal 0.8 V buck (AAPN0041 4.1)
 vsw = Net("B1_VSW")
@@ -197,13 +202,15 @@ C("2.2u X5R", sx, fp=C0603)
 
 trx = Net("B1_VDD_TRX_0V8")
 u["VDD_TRX_0V8"] += trx
-R("DNP choke", v0v8, trx, note="DNI per AAPN0041: not bypassed at this time")
+R("0R", v0v8, trx, note="ADTS0009: VDD_TRX_0V8 connects to VREG_CORE_0V8 (AAPN0041 shows a DNI choke; 0R until Alif confirms)")
 C("DNP", trx, note="DNI per AAPN0041")
 
-u["VREG_DIG_1V8"] += Net("B1_VREG_DIG_1V8")
-C("1u X7R", u["VREG_DIG_1V8"])
+vdig, vdig_rc = Net("B1_VREG_DIG_1V8"), Net("B1_VREG_DIG_RC")
+u["VREG_DIG_1V8"] += vdig
+R("10R", vdig, vdig_rc, note="ADTS0009 note 4: 1 uF in series with 10 ohm")
+C("1u X7R", vdig_rc)
 u["VREG_LP_1V8"] += Net("B1_VREG_LP_1V8")
-C("100n X7R", u["VREG_LP_1V8"])
+C("1u X7R", u["VREG_LP_1V8"], note="ADTS0009 note 6: 1 uF")
 aon = Net("B1_VREG_AON")
 aon_rc = Net("B1_AON_RC")
 u["VREG_AON"] += aon
@@ -216,10 +223,17 @@ nc(u["VDD_MIPI_0V8"], u["VREG_MIPI_1V8"], u["MIPI_REXT"], u["MIPIDSI_0_P"], u["M
 R("0R", u["AMUX_P"], gnd, note="AMUX_P to GND through 0R (AAPN0041 4.8)")
 
 # Reset: BOR supervisor on VDD_MAIN (AAPN0041 5)
-sup = Part(TRG, "STM1061N17WX6F", ref="U7")
-sup["VCC"] += v1v8
-sup["VSS"] += gnd
-sup["OUT"] += por_n
+sup = Part(TRG, "TPS389001DSER", ref="U7")
+sup["VDD"] += v1v8
+sup["GND"] += gnd
+sup["~{MR}"] += v1v8
+sup["~{RESET}"] += por_n
+sense = Net("POR_SENSE")
+sup["SENSE"] += sense
+R("464k 0.1%", v1v8, sense, note="trip ~1.68 V falling (1.157 V x 1.464); must assert before 1.65 V (ADTS0009)")
+R("1M 0.1%", sense, gnd)
+C("DNP", sup["CT"], note="reset delay cap; open = ~25 us")
+C("100n X7R", v1v8, note="U7 VDD")
 u["POR_N"] += por_n
 R("100k", por_n, v1v8)
 
@@ -262,7 +276,7 @@ ant["NC"] += NC
 # USB device
 u["USB_DP"] += usb_dp
 u["USB_DM"] += usb_dm
-R("10k", vbus, u["USB_VBUS"], note="series limit on VBUS sense; VERIFY with Alif")
+R("1k", v3v3_usb, u["USB_VBUS"], note="VBUS sense from +3V3_USB: firmware turns LS1 on from the nPM1300 VBUS interrupt, so the pin never sees voltage before its 3.3 V domain")
 R("200R 1%", u["USB_REXT"], gnd, note="USB PHY calibration (ADTS0009)")
 u["VDD_USB_3V3"] += v3v3_usb
 C("1u X7R", v3v3_usb)
@@ -357,8 +371,9 @@ nc(cod["IN2P"], cod["IN2M"])   # spare input; bring out on rev 1 if wanted
 
 # Balanced line out (OUT1) to the XLR pigtail. The XLR jack can land on a mixer or interface mic input
 # with 48 V phantom switched on, so the protection lives on this board:
-#   codec OUTx -> series R (47R, or pad values) -> Schottky clamps to AVDD/GND -> 2x 10u/100V DC block
-#   -> 58 V bidirectional TVS + 1M bleed at the connector.
+#   codec OUTx -> 47R build-out -> BAT54S Schottky clamp (fine) -> 22R pulse-rated -> BAV99 clamp (surge,
+#   IFSM ~4 A) -> 2x 10u/100V DC block -> 58 V bidirectional TVS + 1M bleed at the connector.
+#   A 3.6 V TVS on CODEC_AVDD soaks up the charge the clamps dump into the rail on a hot-plug.
 outs = {}
 for ch, leg in (("OUT1P", "HOT"), ("OUT1M", "COLD")):
     a = Net("AUD_" + ch)
@@ -368,15 +383,27 @@ for ch, leg in (("OUT1P", "HOT"), ("OUT1M", "COLD")):
     cl["A"] += gnd
     cl["K"] += avdd
     cl["COM"] += a
+    b = Net("AUD_SURGE_" + leg)
+    R("22R pulse-rated", a, b, fp="Resistor_SMD:R_0805_2012Metric",
+      note="limits hot-plug discharge current into the fine clamp (stress test #3)")
+    sc = Part("Diode", "BAV99", value="BAV99 (IFSM>=4A)", footprint="Package_TO_SOT_SMD:SOT-23")
+    sc.fields["Note"] = f"XLR {leg}: surge clamp; pin 1 anode to GND, pin 2 cathode to AVDD, pin 3 common"
+    sc[1] += gnd
+    sc[2] += avdd
+    sc[3] += b
     x = Net("XLR_" + leg)
-    C("10u/100V X7R", a, x, fp=C1210, note="phantom DC block (100 V). X7R loses ~50% at 48 V bias")
-    C("10u/100V X7R", a, x, fp=C1210, note="second block cap: keeps the corner under ~20 Hz into a 1.2k mic input with phantom on")
+    C("10u/100V X7R", b, x, fp=C1210, note="phantom DC block (100 V). X7R loses ~50% at 48 V bias")
+    C("10u/100V X7R", b, x, fp=C1210, note="second block cap: keeps the corner under ~20 Hz into a 1.2k mic input with phantom on")
     R("1M", x, gnd, note="discharges the block cap when unplugged")
     tvs = Part("Device", "D_TVS", value="SMF58CA", footprint="Diode_SMD:D_SOD-123F")
     tvs.fields["Note"] = "58 V standoff bidirectional TVS (phantom max 52.8 V)"
     tvs[1] += x
     tvs[2] += gnd
     outs[leg] = x
+rt = Part("Device", "D_TVS", value="SMF3.6A (uni)", footprint="Diode_SMD:D_SOD-123F")
+rt.fields["Note"] = "CODEC_AVDD rail clamp for phantom hot-plug charge dump"
+rt[1] += gnd
+rt[2] += avdd
 R("DNP", outs["HOT"], outs["COLD"], note="pad shunt: fit ~150R with 680R series for -20 dB into mic inputs")
 nc(cod["OUT2P"], cod["OUT2M"])   # second output unused on rev 0
 
@@ -401,7 +428,10 @@ nc(ad["GPIO1"], ad["GPIO2"], ad["GPIO3"])
 # IR heads: LED anodes from VBAT (LEDxx pin stays < 3.6 V), cathodes to LED1A/LED2A/LED3A,
 # photodiode anodes to IN1/IN2/IN3, cathodes to VC1 bias. Zone 3 is a spare head.
 vled = Net("VLED")
-R("0R", vbat, vled, fp="Resistor_SMD:R_0603_1608Metric", note="VLED from battery; option to feed from +3V3")
+pf = Part("Device", "Polyfuse_Small", value="PTC 50mA hold", footprint="Fuse:Fuse_0603_1608Metric")
+pf.fields["Note"] = "off-board VLED: a pinched pigtail trips this, not the battery (LED pulses come from the 22u below)"
+pf[1] += vled_sw
+pf[2] += vled
 C("22u", vled, fp=C0805, note="LED pulse reservoir (size per ADPD Eq. 1)")
 ir_nets = {}
 for z, (ledpin, inpin) in enumerate((("LED1A", "IN1"), ("LED2A", "IN2"), ("LED3A", "IN3")), start=1):
@@ -409,18 +439,20 @@ for z, (ledpin, inpin) in enumerate((("LED1A", "IN1"), ("LED2A", "IN2"), ("LED3A
     a = Net(f"IR{z}_PD_A")
     ad[ledpin] += k
     ad[inpin] += a
-    ir_nets[z] = (k, a)
+    hp = Net(f"IR{z}_PD_HEAD")
+    R("100R", hp, a, note=f"IR{z} photodiode series R: limits ESD current into IN{z}; noise negligible vs TIA")
+    ir_nets[z] = (k, hp)
 nc(ad["LED1B"], ad["LED2B"], ad["LED3B"], ad["LED4A"], ad["LED4B"],
    ad["IN4"], ad["IN5"], ad["IN6"], ad["IN7"], ad["IN8"], ad["VC2"])
 vc1 = Net("PD_BIAS_VC1")
 ad["VC1"] += vc1
 # ESD on the off-board sensor lines (each head is on a pigtail). LED cathode lines are low impedance: fitted.
-# Photodiode lines feed a nA-level TIA, so their ESD diodes are DNP until leakage is measured.
+# Photodiode lines feed a nA-level TIA: fitted with a low-leakage part (<1 nA at 1 V) behind a 100R series R.
 ESD = "Diode_SMD:D_SOD-923"
 for z, (k, a) in ir_nets.items():
-    for net, fitted in ((k, True), (a, False)):
-        e = Part("Device", "D_TVS", value="ESD 5V 0.5pF" if fitted else "DNP ESD 5V low-leakage", footprint=ESD)
-        e.fields["Note"] = f"IR{z} pigtail ESD" + ("" if fitted else " (DNP: check leakage vs photodiode current first)")
+    for net, fitted in ((k, True), (a, False)):   # a = head-side PD net
+        e = Part("Device", "D_TVS", value="ESD 5V 0.5pF" if fitted else "ESD 5V low-leakage <1nA", footprint=ESD)
+        e.fields["Note"] = f"IR{z} pigtail ESD" + ("" if fitted else " (pick a part with <1 nA leakage, e.g. a low-leakage TVS; confirm vs PD current)")
         e[1] += net
         e[2] += gnd
 
@@ -478,10 +510,15 @@ u["P4_1"] += enc_b     # UT0_T1_A (QEC, function 4)
 u["P4_3"] += enc_sw
 u["P4_5"] += led_din   # 1.8 V: level-shift on carrier for addressable LEDs
 for n in (enc_a, enc_b, enc_sw):
-    R("10k", n, v1v8)
+    R("100k", n, v1v8, note="100k: switch held closed costs 18 uA, not 180 uA")
 j_ui = Part("Connector_Generic_MountingPin", "Conn_01x08_MountingPin", ref="J7", value="KNOB + LEDS",
-            footprint="Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal")
-for i, n in enumerate((enc_a, enc_b, enc_sw, led_din, led1, led2, vsys, gnd), start=1):
+            footprint=GH.format(n=8))
+vsys_ui = Net("VSYS_UI")
+pf2 = Part("Device", "Polyfuse_Small", value="PTC 200mA hold", footprint="Fuse:Fuse_0603_1608Metric")
+pf2.fields["Note"] = "off-board knob/LED supply fuse"
+pf2[1] += vsys
+pf2[2] += vsys_ui
+for i, n in enumerate((enc_a, enc_b, enc_sw, led_din, led1, led2, vsys_ui, gnd), start=1):
     j_ui[i] += n
 
 for j in [j_bat, j_aud, j_ui, j_mic] + j_ir:
