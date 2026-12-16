@@ -1,4 +1,4 @@
-ERC report (2026-12-16T19:18:56+0000, Encoding UTF8)
+ERC report (2026-12-16T19:30:22+0000, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
@@ -274,7 +274,7 @@ Report includes: Errors, Warnings
     @(41.91 mm, 135.89 mm): Symbol #PWR3009 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(133.35 mm, 54.61 mm): Symbol C22 [C_Small]
+    @(133.35 mm, 54.61 mm): Symbol C21 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(41.91 mm, 138.43 mm): Symbol #PWR3010 [GND]
@@ -286,10 +286,10 @@ Report includes: Errors, Warnings
     @(41.91 mm, 140.97 mm): Symbol #PWR3011 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(133.35 mm, 64.77 mm): Symbol C25 [C_Small]
+    @(133.35 mm, 64.77 mm): Symbol C23 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(138.43 mm, 54.61 mm): Symbol #PWR3066 [GND]
+    @(138.43 mm, 54.61 mm): Symbol #PWR3065 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(41.91 mm, 143.51 mm): Symbol #PWR3012 [GND]
@@ -298,10 +298,10 @@ Report includes: Errors, Warnings
     @(41.91 mm, 146.05 mm): Symbol #PWR3013 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(138.43 mm, 64.77 mm): Symbol #PWR3069 [GND]
+    @(138.43 mm, 64.77 mm): Symbol #PWR3067 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(133.35 mm, 74.93 mm): Symbol C30 [C_Small]
+    @(133.35 mm, 74.93 mm): Symbol C25 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(41.91 mm, 148.59 mm): Symbol #PWR3014 [GND]
@@ -310,109 +310,154 @@ Report includes: Errors, Warnings
     @(41.91 mm, 151.13 mm): Symbol #PWR3015 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(138.43 mm, 74.93 mm): Symbol #PWR3071 [GND]
+    @(138.43 mm, 74.93 mm): Symbol #PWR3069 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(133.35 mm, 85.09 mm): Symbol L4 [L_Small]
+    @(133.35 mm, 85.09 mm): Symbol C29 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(41.91 mm, 153.67 mm): Symbol #PWR3016 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
+    @(128.27 mm, 95.25 mm): Symbol #PWR3072 [+0V8_CORE]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
     @(41.91 mm, 156.21 mm): Symbol #PWR3017 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(138.43 mm, 85.09 mm): Symbol #PWR3070 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(133.35 mm, 95.25 mm): Symbol R12 [R_Small]
+    @(133.35 mm, 95.25 mm): Symbol FB1 [FerriteBead_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(41.91 mm, 158.75 mm): Symbol #PWR3018 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(133.35 mm, 105.41 mm): Symbol L4 [L_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(133.35 mm, 115.57 mm): Symbol L6 [L_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(138.43 mm, 95.25 mm): Symbol #PWR3075 [+1V8]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(133.35 mm, 105.41 mm): Symbol R17 [R_Small]
+    @(128.27 mm, 125.73 mm): Symbol #PWR3076 [+3V3_USB]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(138.43 mm, 105.41 mm): Symbol #PWR3078 [+1V8]
+    @(138.43 mm, 115.57 mm): Symbol #PWR3074 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(133.35 mm, 115.57 mm): Symbol R21 [R_Small]
+    @(133.35 mm, 125.73 mm): Symbol R13 [R_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(133.35 mm, 135.89 mm): Symbol R17 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(128.27 mm, 125.73 mm): Symbol #PWR3082 [+0V8_CORE]
+    @(138.43 mm, 135.89 mm): Symbol #PWR3078 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(133.35 mm, 125.73 mm): Symbol R4 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(133.35 mm, 135.89 mm): Symbol R7 [R_Small]
+    @(133.35 mm, 146.05 mm): Symbol R19 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
     @(194.31 mm, 44.45 mm): Symbol C20 [C_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(133.35 mm, 151.13 mm): Symbol Y1 [Crystal_GND24]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(194.31 mm, 54.61 mm): Symbol C23 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(189.23 mm, 74.93 mm): Symbol #PWR3072 [+0V8_CORE]
+    @(138.43 mm, 146.05 mm): Symbol #PWR3080 [+1V8]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(194.31 mm, 54.61 mm): Symbol C22 [C_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(128.27 mm, 156.21 mm): Symbol #PWR3082 [+0V8_CORE]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(199.39 mm, 44.45 mm): Symbol #PWR3064 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(194.31 mm, 64.77 mm): Symbol C28 [C_Small]
+    @(194.31 mm, 64.77 mm): Symbol C24 [C_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(133.35 mm, 156.21 mm): Symbol R4 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(140.97 mm, 151.13 mm): Symbol #PWR3086 [GND]
+    @(199.39 mm, 54.61 mm): Symbol #PWR3066 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(194.31 mm, 74.93 mm): Symbol C28 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(140.97 mm, 151.13 mm): Symbol #PWR3087 [GND]
+    @(199.39 mm, 64.77 mm): Symbol #PWR3068 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(199.39 mm, 54.61 mm): Symbol #PWR3067 [GND]
+    @(128.27 mm, 166.37 mm): Symbol #PWR3084 [+0V8_CORE]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(194.31 mm, 74.93 mm): Symbol FB1 [FerriteBead_Small]
+    @(194.31 mm, 85.09 mm): Symbol C30 [C_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(133.35 mm, 166.37 mm): Symbol R6 [R_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(194.31 mm, 95.25 mm): Symbol L3 [L_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(189.23 mm, 95.25 mm): Symbol #PWR3076 [+3V3_USB]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(194.31 mm, 85.09 mm): Symbol L5 [L_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(194.31 mm, 95.25 mm): Symbol R13 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(194.31 mm, 105.41 mm): Symbol R18 [R_Small]
+    @(199.39 mm, 85.09 mm): Symbol #PWR3071 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(199.39 mm, 105.41 mm): Symbol #PWR3079 [+1V8]
+    @(199.39 mm, 95.25 mm): Symbol #PWR3073 [+0V8_CORE]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(194.31 mm, 115.57 mm): Symbol R24 [R_Small]
+    @(194.31 mm, 105.41 mm): Symbol L5 [L_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(133.35 mm, 176.53 mm): Symbol R8 [R_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(194.31 mm, 115.57 mm): Symbol R12 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(189.23 mm, 125.73 mm): Symbol #PWR3083 [+0V8_CORE]
+    @(199.39 mm, 115.57 mm): Symbol #PWR3075 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(194.31 mm, 125.73 mm): Symbol R5 [R_Small]
+    @(194.31 mm, 125.73 mm): Symbol R14 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(194.31 mm, 135.89 mm): Symbol R8 [R_Small]
+    @(133.35 mm, 191.77 mm): Symbol Y1 [Crystal_GND24]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(199.39 mm, 125.73 mm): Symbol #PWR3077 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(194.31 mm, 146.05 mm): Symbol Y2 [Crystal]
+    @(194.31 mm, 135.89 mm): Symbol R18 [R_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(140.97 mm, 191.77 mm): Symbol #PWR3087 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(140.97 mm, 191.77 mm): Symbol #PWR3086 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(199.39 mm, 135.89 mm): Symbol #PWR3079 [+1V8]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(194.31 mm, 146.05 mm): Symbol R27 [R_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(189.23 mm, 156.21 mm): Symbol #PWR3083 [+0V8_CORE]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(199.39 mm, 146.05 mm): Symbol #PWR3081 [+1V8]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(194.31 mm, 156.21 mm): Symbol R5 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(44.45 mm, 247.65 mm): Symbol #PWR3019 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(54.61 mm, 247.65 mm): Symbol #PWR3021 [+1V8]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(194.31 mm, 166.37 mm): Symbol R7 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(64.77 mm, 247.65 mm): Symbol #PWR3023 [+1V8]
@@ -427,13 +472,7 @@ Report includes: Errors, Warnings
     @(74.93 mm, 247.65 mm): Symbol #PWR3025 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(255.27 mm, 44.45 mm): Symbol C21 [C_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
     @(64.77 mm, 252.73 mm): Symbol C12 [C_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(255.27 mm, 54.61 mm): Symbol C24 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(44.45 mm, 257.81 mm): Symbol #PWR3020 [GND]
@@ -442,7 +481,7 @@ Report includes: Errors, Warnings
     @(85.09 mm, 247.65 mm): Symbol #PWR3027 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(255.27 mm, 64.77 mm): Symbol C29 [C_Small]
+    @(194.31 mm, 176.53 mm): Symbol R9 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(54.61 mm, 257.81 mm): Symbol #PWR3022 [GND]
@@ -451,55 +490,37 @@ Report includes: Errors, Warnings
     @(74.93 mm, 252.73 mm): Symbol C13 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(260.35 mm, 44.45 mm): Symbol #PWR3065 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
     @(95.25 mm, 247.65 mm): Symbol #PWR3029 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(64.77 mm, 257.81 mm): Symbol #PWR3024 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(260.35 mm, 54.61 mm): Symbol #PWR3068 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(255.27 mm, 74.93 mm): Symbol L3 [L_Small]
+    @(199.39 mm, 176.53 mm): Symbol #PWR3085 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
     @(85.09 mm, 252.73 mm): Symbol C14 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(260.35 mm, 64.77 mm): Symbol #PWR3070 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
     @(74.93 mm, 257.81 mm): Symbol #PWR3026 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(255.27 mm, 85.09 mm): Symbol L6 [L_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(105.41 mm, 247.65 mm): Symbol #PWR3031 [+0V8_CORE]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
+    @(194.31 mm, 186.69 mm): Symbol Y2 [Crystal]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
     @(95.25 mm, 252.73 mm): Symbol C15 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(260.35 mm, 74.93 mm): Symbol #PWR3073 [+0V8_CORE]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
     @(85.09 mm, 257.81 mm): Symbol #PWR3028 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(255.27 mm, 95.25 mm): Symbol R14 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(115.57 mm, 247.65 mm): Symbol #PWR3033 [+0V8_CORE]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
     @(105.41 mm, 252.73 mm): Symbol C16 [C_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(260.35 mm, 85.09 mm): Symbol #PWR3074 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(44.45 mm, 270.51 mm): Symbol #PWR3043 [+1V8]
@@ -509,12 +530,6 @@ Report includes: Errors, Warnings
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(54.61 mm, 270.51 mm): Symbol #PWR3045 [+1V8]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(255.27 mm, 105.41 mm): Symbol R19 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(260.35 mm, 95.25 mm): Symbol #PWR3077 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(125.73 mm, 247.65 mm): Symbol #PWR3035 [+0V8_CORE]
@@ -532,19 +547,10 @@ Report includes: Errors, Warnings
     @(44.45 mm, 275.59 mm): Symbol C37 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(250.19 mm, 125.73 mm): Symbol #PWR3084 [+0V8_CORE]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(255.27 mm, 115.57 mm): Symbol R30 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
     @(74.93 mm, 270.51 mm): Symbol #PWR3049 [+1V8]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(260.35 mm, 105.41 mm): Symbol #PWR3080 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(54.61 mm, 275.59 mm): Symbol C49 [C_Small]
+    @(54.61 mm, 275.59 mm): Symbol C45 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
     @(125.73 mm, 252.73 mm): Symbol C18 [C_Small]
@@ -556,7 +562,7 @@ Report includes: Errors, Warnings
     @(115.57 mm, 257.81 mm): Symbol #PWR3034 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(64.77 mm, 275.59 mm): Symbol C50 [C_Small]
+    @(64.77 mm, 275.59 mm): Symbol C46 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(85.09 mm, 270.51 mm): Symbol #PWR3051 [+1V8]
@@ -565,13 +571,7 @@ Report includes: Errors, Warnings
     @(44.45 mm, 280.67 mm): Symbol #PWR3044 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(255.27 mm, 125.73 mm): Symbol R6 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(260.35 mm, 115.57 mm): Symbol #PWR3081 [+1V8]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(74.93 mm, 275.59 mm): Symbol C51 [C_Small]
+    @(74.93 mm, 275.59 mm): Symbol C47 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(54.61 mm, 280.67 mm): Symbol #PWR3046 [GND]
@@ -592,10 +592,7 @@ Report includes: Errors, Warnings
     @(64.77 mm, 280.67 mm): Symbol #PWR3048 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(85.09 mm, 275.59 mm): Symbol C52 [C_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(255.27 mm, 135.89 mm): Symbol R9 [R_Small]
+    @(85.09 mm, 275.59 mm): Symbol C48 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(105.41 mm, 270.51 mm): Symbol #PWR3055 [+1V8]
@@ -607,7 +604,7 @@ Report includes: Errors, Warnings
     @(135.89 mm, 257.81 mm): Symbol #PWR3038 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(95.25 mm, 275.59 mm): Symbol C53 [C_Small]
+    @(95.25 mm, 275.59 mm): Symbol C49 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
     @(146.05 mm, 252.73 mm): Symbol C33 [C_Small]
@@ -619,19 +616,25 @@ Report includes: Errors, Warnings
     @(85.09 mm, 280.67 mm): Symbol #PWR3052 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(260.35 mm, 135.89 mm): Symbol #PWR3085 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
     @(115.57 mm, 270.51 mm): Symbol #PWR3057 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(105.41 mm, 275.59 mm): Symbol C56 [C_Small]
+    @(105.41 mm, 275.59 mm): Symbol C52 [C_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(292.10 mm, 46.99 mm): Symbol #PWR3088 [+1V8]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(292.10 mm, 49.53 mm): Symbol #PWR3089 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(146.05 mm, 257.81 mm): Symbol #PWR3040 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(95.25 mm, 280.67 mm): Symbol #PWR3054 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(292.10 mm, 52.07 mm): Symbol #PWR3090 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
     @(156.21 mm, 252.73 mm): Symbol C36 [C_Small]
@@ -640,7 +643,7 @@ Report includes: Errors, Warnings
     @(125.73 mm, 270.51 mm): Symbol #PWR3059 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(115.57 mm, 275.59 mm): Symbol C57 [C_Small]
+    @(115.57 mm, 275.59 mm): Symbol C53 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(105.41 mm, 280.67 mm): Symbol #PWR3056 [GND]
@@ -667,76 +670,67 @@ Report includes: Errors, Warnings
     @(135.89 mm, 280.67 mm): Symbol #PWR3062 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(41.91 mm, 334.01 mm): Symbol #PWR3088 [+1V8]
+    @(41.91 mm, 334.01 mm): Symbol #PWR3091 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(41.91 mm, 336.55 mm): Symbol #PWR3089 [GND]
+    @(41.91 mm, 339.09 mm): Symbol #PWR3092 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(41.91 mm, 339.09 mm): Symbol #PWR3090 [GND]
+    @(41.91 mm, 344.17 mm): Symbol #PWR3093 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(120.65 mm, 331.47 mm): Symbol C26 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(160.02 mm, 334.01 mm): Symbol #PWR3091 [+1V8]
+    @(125.73 mm, 331.47 mm): Symbol #PWR3094 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(160.02 mm, 339.09 mm): Symbol #PWR3092 [+1V8]
+    @(115.57 mm, 341.63 mm): Symbol #PWR3095 [+1V8]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(120.65 mm, 341.63 mm): Symbol R10 [R_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(120.65 mm, 351.79 mm): Symbol R11 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(160.02 mm, 344.17 mm): Symbol #PWR3093 [GND]
+    @(125.73 mm, 351.79 mm): Symbol #PWR3096 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(41.91 mm, 400.05 mm): Symbol #PWR3097 [+1V8]
+    @(218.44 mm, 332.74 mm): Symbol #PWR3097 [+1V8]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(218.44 mm, 337.82 mm): Symbol #PWR3098 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Connector_Generic'
     ; warning
-    @(49.53 mm, 402.59 mm): Symbol J3 [Conn_02x03_Odd_Even]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(41.91 mm, 405.13 mm): Symbol #PWR3098 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(238.76 mm, 331.47 mm): Symbol C26 [C_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(97.79 mm, 398.78 mm): Symbol R15 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(243.84 mm, 331.47 mm): Symbol #PWR3094 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(102.87 mm, 398.78 mm): Symbol #PWR3099 [+1V8]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(233.68 mm, 341.63 mm): Symbol #PWR3095 [+1V8]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(238.76 mm, 341.63 mm): Symbol R10 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(238.76 mm, 351.79 mm): Symbol R11 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(243.84 mm, 351.79 mm): Symbol #PWR3096 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(195.58 mm, 405.13 mm): Symbol #PWR3100 [GND]
+    @(49.53 mm, 400.05 mm): Symbol J4 [Conn_01x03]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Connector_Generic'
     ; warning
-    @(203.20 mm, 402.59 mm): Symbol J4 [Conn_01x03]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(245.11 mm, 398.78 mm): Symbol R16 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(110.49 mm, 457.20 mm): Symbol C31 [C_Small]
+    @(226.06 mm, 335.28 mm): Symbol J3 [Conn_02x03_Odd_Even]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(250.19 mm, 398.78 mm): Symbol #PWR3101 [+1V8]
+    @(41.91 mm, 402.59 mm): Symbol #PWR3100 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(110.49 mm, 467.36 mm): Symbol C32 [C_Small]
+    @(91.44 mm, 396.24 mm): Symbol R16 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(115.57 mm, 467.36 mm): Symbol #PWR3102 [GND]
+    @(96.52 mm, 396.24 mm): Symbol #PWR3101 [+1V8]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(274.32 mm, 331.47 mm): Symbol R15 [R_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(279.40 mm, 331.47 mm): Symbol #PWR3099 [+1V8]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(257.81 mm, 396.24 mm): Symbol C31 [C_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(257.81 mm, 406.40 mm): Symbol C32 [C_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(262.89 mm, 406.40 mm): Symbol #PWR3102 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(41.91 mm, 49.53 mm): Symbol #PWR4001 [+1V8]
@@ -763,148 +757,115 @@ Report includes: Errors, Warnings
     @(118.11 mm, 44.45 mm): Symbol C34 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(118.11 mm, 54.61 mm): Symbol C38 [C_Small]
+    @(118.11 mm, 54.61 mm): Symbol C35 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(123.19 mm, 44.45 mm): Symbol #PWR4008 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(118.11 mm, 64.77 mm): Symbol C40 [C_Small]
+    @(118.11 mm, 64.77 mm): Symbol C38 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(123.19 mm, 54.61 mm): Symbol #PWR4010 [GND]
+    @(123.19 mm, 54.61 mm): Symbol #PWR4009 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(123.19 mm, 64.77 mm): Symbol #PWR4012 [GND]
+    @(123.19 mm, 64.77 mm): Symbol #PWR4010 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(118.11 mm, 74.93 mm): Symbol C44 [C_Small]
+    @(118.11 mm, 74.93 mm): Symbol C39 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(107.95 mm, 90.17 mm): Symbol #PWR4014 [GND]
+    @(123.19 mm, 74.93 mm): Symbol #PWR4011 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(118.11 mm, 85.09 mm): Symbol C40 [C_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(123.19 mm, 85.09 mm): Symbol #PWR4012 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(118.11 mm, 95.25 mm): Symbol C43 [C_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(118.11 mm, 105.41 mm): Symbol C44 [C_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(107.95 mm, 120.65 mm): Symbol #PWR4013 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Diode'
     ; warning
-    @(118.11 mm, 90.17 mm): Symbol D4 [BAV99]
+    @(118.11 mm, 120.65 mm): Symbol D3 [BAT54S]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(41.91 mm, 147.32 mm): Symbol #PWR4020 [GND]
+    @(107.95 mm, 140.97 mm): Symbol #PWR4014 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Diode'
+    ; warning
+    @(118.11 mm, 140.97 mm): Symbol D5 [BAT54S]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(107.95 mm, 110.49 mm): Symbol #PWR4016 [GND]
+    @(111.76 mm, 156.21 mm): Symbol #PWR4015 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(118.11 mm, 156.21 mm): Symbol D7 [D_TVS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(41.91 mm, 198.12 mm): Symbol #PWR4018 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(118.11 mm, 166.37 mm): Symbol R20 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Connector_Generic_MountingPin'
     ; warning
-    @(49.53 mm, 149.86 mm): Symbol J5 [Conn_01x03_MountingPin]
+    @(49.53 mm, 200.66 mm): Symbol J5 [Conn_01x03_MountingPin]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(118.11 mm, 176.53 mm): Symbol R22 [R_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(49.53 mm, 210.82 mm): Symbol #PWR4019 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(81.28 mm, 201.93 mm): Symbol #PWR4020 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(215.90 mm, 49.53 mm): Symbol #PWR4016 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Diode'
     ; warning
-    @(118.11 mm, 110.49 mm): Symbol D7 [BAV99]
+    @(91.44 mm, 201.93 mm): Symbol D4 [BAV99]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(49.53 mm, 160.02 mm): Symbol #PWR4021 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(91.44 mm, 146.05 mm): Symbol C45 [C_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(118.11 mm, 125.73 mm): Symbol R20 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(91.44 mm, 156.21 mm): Symbol C46 [C_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(179.07 mm, 44.45 mm): Symbol C35 [C_Small]
+    @(215.90 mm, 52.07 mm): Symbol #PWR4017 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(168.91 mm, 80.01 mm): Symbol #PWR4013 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(179.07 mm, 54.61 mm): Symbol C39 [C_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(184.15 mm, 44.45 mm): Symbol #PWR4009 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(91.44 mm, 166.37 mm): Symbol C47 [C_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(179.07 mm, 64.77 mm): Symbol C43 [C_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(184.15 mm, 54.61 mm): Symbol #PWR4011 [GND]
+    @(81.28 mm, 222.25 mm): Symbol #PWR4021 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Diode'
     ; warning
-    @(179.07 mm, 80.01 mm): Symbol D3 [BAT54S]
+    @(91.44 mm, 222.25 mm): Symbol D6 [BAV99]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(91.44 mm, 237.49 mm): Symbol R21 [R_Small]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(91.44 mm, 247.65 mm): Symbol R23 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(168.91 mm, 100.33 mm): Symbol #PWR4015 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(91.44 mm, 176.53 mm): Symbol C48 [C_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Diode'
-    ; warning
-    @(179.07 mm, 100.33 mm): Symbol D6 [BAT54S]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(172.72 mm, 115.57 mm): Symbol #PWR4017 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(91.44 mm, 186.69 mm): Symbol D5 [D_TVS]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(97.79 mm, 186.69 mm): Symbol #PWR4022 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(179.07 mm, 115.57 mm): Symbol D9 [D_TVS]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(91.44 mm, 196.85 mm): Symbol D8 [D_TVS]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(179.07 mm, 125.73 mm): Symbol R23 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(97.79 mm, 196.85 mm): Symbol #PWR4023 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(91.44 mm, 207.01 mm): Symbol R22 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(96.52 mm, 207.01 mm): Symbol #PWR4024 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(91.44 mm, 217.17 mm): Symbol R25 [R_Small]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(96.52 mm, 217.17 mm): Symbol #PWR4025 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(189.23 mm, 154.94 mm): Symbol #PWR4026 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(91.44 mm, 227.33 mm): Symbol R26 [R_Small]
+    @(189.23 mm, 205.74 mm): Symbol #PWR4022 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Connector_Generic_MountingPin'
     ; warning
-    @(196.85 mm, 149.86 mm): Symbol J10 [Conn_01x04_MountingPin]
+    @(196.85 mm, 200.66 mm): Symbol J10 [Conn_01x04_MountingPin]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(196.85 mm, 162.56 mm): Symbol #PWR4027 [GND]
+    @(196.85 mm, 213.36 mm): Symbol #PWR4023 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(238.76 mm, 146.05 mm): Symbol C41 [C_Small]
+    @(238.76 mm, 196.85 mm): Symbol C41 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(276.86 mm, 49.53 mm): Symbol #PWR4018 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(276.86 mm, 52.07 mm): Symbol #PWR4019 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(243.84 mm, 146.05 mm): Symbol #PWR4028 [GND]
+    @(243.84 mm, 196.85 mm): Symbol #PWR4024 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(238.76 mm, 156.21 mm): Symbol C42 [C_Small]
+    @(238.76 mm, 207.01 mm): Symbol C42 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(243.84 mm, 156.21 mm): Symbol #PWR4029 [GND]
+    @(243.84 mm, 207.01 mm): Symbol #PWR4025 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(41.91 mm, 46.99 mm): Symbol #PWR5001 [+1V8]
@@ -931,19 +892,19 @@ Report includes: Errors, Warnings
     @(41.91 mm, 100.33 mm): Symbol #PWR5008 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(113.03 mm, 44.45 mm): Symbol C54 [C_Small]
+    @(113.03 mm, 44.45 mm): Symbol C50 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(113.03 mm, 54.61 mm): Symbol R27 [R_Small]
+    @(113.03 mm, 54.61 mm): Symbol R24 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(118.11 mm, 44.45 mm): Symbol #PWR5009 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(113.03 mm, 64.77 mm): Symbol R28 [R_Small]
+    @(113.03 mm, 64.77 mm): Symbol R25 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(113.03 mm, 74.93 mm): Symbol R29 [R_Small]
+    @(113.03 mm, 74.93 mm): Symbol R26 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Connector_Generic_MountingPin'
     ; warning
     @(49.53 mm, 160.02 mm): Symbol J6 [Conn_01x05_MountingPin]
@@ -952,7 +913,7 @@ Report includes: Errors, Warnings
     @(41.91 mm, 165.10 mm): Symbol #PWR5018 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(91.44 mm, 153.67 mm): Symbol C55 [C_Small]
+    @(91.44 mm, 153.67 mm): Symbol C51 [C_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(49.53 mm, 172.72 mm): Symbol #PWR5019 [GND]
@@ -961,13 +922,13 @@ Report includes: Errors, Warnings
     @(96.52 mm, 153.67 mm): Symbol #PWR5020 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(91.44 mm, 163.83 mm): Symbol D10 [D_TVS]
+    @(91.44 mm, 163.83 mm): Symbol D8 [D_TVS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(97.79 mm, 163.83 mm): Symbol #PWR5021 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(91.44 mm, 173.99 mm): Symbol D11 [D_TVS]
+    @(91.44 mm, 173.99 mm): Symbol D9 [D_TVS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(97.79 mm, 173.99 mm): Symbol #PWR5022 [GND]
@@ -997,7 +958,7 @@ Report includes: Errors, Warnings
     @(41.91 mm, 231.14 mm): Symbol #PWR5027 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(91.44 mm, 219.71 mm): Symbol D14 [D_TVS]
+    @(91.44 mm, 219.71 mm): Symbol D12 [D_TVS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(97.79 mm, 219.71 mm): Symbol #PWR5029 [GND]
@@ -1006,7 +967,7 @@ Report includes: Errors, Warnings
     @(49.53 mm, 238.76 mm): Symbol #PWR5028 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(91.44 mm, 229.87 mm): Symbol D15 [D_TVS]
+    @(91.44 mm, 229.87 mm): Symbol D13 [D_TVS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(97.79 mm, 229.87 mm): Symbol #PWR5030 [GND]
@@ -1027,13 +988,13 @@ Report includes: Errors, Warnings
     @(259.08 mm, 54.61 mm): Symbol #PWR5017 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(238.76 mm, 153.67 mm): Symbol D12 [D_TVS]
+    @(238.76 mm, 153.67 mm): Symbol D10 [D_TVS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(245.11 mm, 153.67 mm): Symbol #PWR5025 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(238.76 mm, 163.83 mm): Symbol D13 [D_TVS]
+    @(238.76 mm, 163.83 mm): Symbol D11 [D_TVS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(245.11 mm, 163.83 mm): Symbol #PWR5026 [GND]
@@ -1054,19 +1015,19 @@ Report includes: Errors, Warnings
     @(91.44 mm, 44.45 mm): Symbol F2 [Polyfuse_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(91.44 mm, 54.61 mm): Symbol R31 [R_Small]
+    @(91.44 mm, 54.61 mm): Symbol R28 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(96.52 mm, 54.61 mm): Symbol #PWR6004 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(91.44 mm, 64.77 mm): Symbol R32 [R_Small]
+    @(91.44 mm, 64.77 mm): Symbol R29 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(96.52 mm, 64.77 mm): Symbol #PWR6005 [+1V8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
-    @(91.44 mm, 74.93 mm): Symbol R33 [R_Small]
+    @(91.44 mm, 74.93 mm): Symbol R30 [R_Small]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(96.52 mm, 74.93 mm): Symbol #PWR6006 [+1V8]
@@ -1085,4 +1046,4 @@ Report includes: Errors, Warnings
 
 ***** Sheet /UI/
 
- ** ERC messages: 357  Errors 0  Warnings 357
+ ** ERC messages: 344  Errors 0  Warnings 344

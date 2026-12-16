@@ -1,0 +1,579 @@
+(export 
+  (version "D")
+  (design
+    (source "xlr.py")
+    (date "12/16/2026 07:28 PM")
+    (tool "SKiDL (3.0.0)")
+    (sheet
+      (number 1)
+      (name "/")
+      (tstamps "/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "xlr.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value "")))))
+  (components
+    (comp
+      (ref "C1")
+      (value "47u/63V e.g. Panasonic EEE-1JA470UP")
+      (description "")
+      (footprint "Capacitor_SMD:CP_Elec_8x10")
+      (fields
+        (field
+          (name "Note") "back-to-back pair: + to the outside, - to the 100k midpoint")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Capacitor_SMD:CP_Elec_8x10")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "KJIx2XiCA5")
+        (field
+          (name "SKiDL Line") "xlr.py:59"))
+      (libsource
+        (lib "Device")
+        (part "C_Polarized_Small"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "246ba053-a3e8-5522-b0e5-a3a8f6179bae"))
+    (comp
+      (ref "C2")
+      (value "47u/63V e.g. Panasonic EEE-1JA470UP")
+      (description "")
+      (footprint "Capacitor_SMD:CP_Elec_8x10")
+      (fields
+        (field
+          (name "Note") "back-to-back pair: + to the outside, - to the 100k midpoint")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Capacitor_SMD:CP_Elec_8x10")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "rGR8Ip0rpj")
+        (field
+          (name "SKiDL Line") "xlr.py:59"))
+      (libsource
+        (lib "Device")
+        (part "C_Polarized_Small"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "b83cb4d5-2e69-5ed8-b02f-90a10a69b4f0"))
+    (comp
+      (ref "C3")
+      (value "47u/63V e.g. Panasonic EEE-1JA470UP")
+      (description "")
+      (footprint "Capacitor_SMD:CP_Elec_8x10")
+      (fields
+        (field
+          (name "Note") "back-to-back pair: + to the outside, - to the 100k midpoint")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Capacitor_SMD:CP_Elec_8x10")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "LAq1CqgFu3")
+        (field
+          (name "SKiDL Line") "xlr.py:59"))
+      (libsource
+        (lib "Device")
+        (part "C_Polarized_Small"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "44943a51-16fd-5971-af77-9965692e8c54"))
+    (comp
+      (ref "C4")
+      (value "47u/63V e.g. Panasonic EEE-1JA470UP")
+      (description "")
+      (footprint "Capacitor_SMD:CP_Elec_8x10")
+      (fields
+        (field
+          (name "Note") "back-to-back pair: + to the outside, - to the 100k midpoint")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Capacitor_SMD:CP_Elec_8x10")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "cgPblr7BBI")
+        (field
+          (name "SKiDL Line") "xlr.py:59"))
+      (libsource
+        (lib "Device")
+        (part "C_Polarized_Small"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "59ee36c7-931c-5ab9-b6d7-05d1b642cb7e"))
+    (comp
+      (ref "D1")
+      (value "SMF58CA")
+      (description "")
+      (footprint "Diode_SMD:D_SOD-123F")
+      (fields
+        (field
+          (name "Note") "58 V standoff bidirectional TVS (phantom max 52.8 V)")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Diode_SMD:D_SOD-123F")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "RMWE3Ma9sY")
+        (field
+          (name "SKiDL Line") "xlr.py:65"))
+      (libsource
+        (lib "Device")
+        (part "D_TVS"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "cafa0783-aa87-5933-a09a-2da9104ec8b4"))
+    (comp
+      (ref "D2")
+      (value "SMF58CA")
+      (description "")
+      (footprint "Diode_SMD:D_SOD-123F")
+      (fields
+        (field
+          (name "Note") "58 V standoff bidirectional TVS (phantom max 52.8 V)")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Diode_SMD:D_SOD-123F")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "dNgK3Ukqf_")
+        (field
+          (name "SKiDL Line") "xlr.py:65"))
+      (libsource
+        (lib "Device")
+        (part "D_TVS"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "9ad5b9e2-dd36-5f11-80b3-51009b310871"))
+    (comp
+      (ref "J1")
+      (value "FROM BRAIN J5")
+      (description "")
+      (footprint "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "cbsYCBDtNk")
+        (field
+          (name "SKiDL Line") "xlr.py:40"))
+      (libsource
+        (lib "Connector_Generic_MountingPin")
+        (part "Conn_01x03_MountingPin"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "c080f2a6-2dd8-58ea-b04f-03fb45bfbcc2"))
+    (comp
+      (ref "J2")
+      (value "NC3MAH")
+      (description "")
+      (footprint "Connector_Audio:Jack_XLR_Neutrik_NC3MAH_Horizontal")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Connector_Audio:Jack_XLR_Neutrik_NC3MAH_Horizontal")
+        (field
+          (name "Datasheet") " ~")
+        (field
+          (name "SKiDL Tag") "lc6OX7mX5q")
+        (field
+          (name "SKiDL Line") "xlr.py:46"))
+      (libsource
+        (lib "Connector_Audio")
+        (part "XLR3_Ground"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "ed2bfd12-8b0e-5a59-9127-b5f10b398729"))
+    (comp
+      (ref "R1")
+      (value "0R")
+      (description "")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "Note") "shell bond: swap for 10R || 10nF if a ground loop shows up when charging over USB")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "H5j61sLAvz")
+        (field
+          (name "SKiDL Line") "xlr.py:28"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "31d88c88-31ec-58bf-bf44-da34fb3a5fb9"))
+    (comp
+      (ref "R2")
+      (value "0R")
+      (description "")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "Note") "pad series: 680R with the 150R shunt fitted gives about -20 dB into a mic input")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "Icy9ByXSNr")
+        (field
+          (name "SKiDL Line") "xlr.py:28"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "213df4ae-a39b-55ca-835d-0a0b9f2043af"))
+    (comp
+      (ref "R3")
+      (value "100k")
+      (description "")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "Note") "holds the minus ends at 0 V so the codec bias and phantom both forward-bias the caps")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "ZmxwJxqnbm")
+        (field
+          (name "SKiDL Line") "xlr.py:28"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "fa44d061-6f17-5abf-b128-dcde1a652efe"))
+    (comp
+      (ref "R4")
+      (value "1M")
+      (description "")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "Note") "bleeds phantom charge when unplugged")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "YVLCn_AgXr")
+        (field
+          (name "SKiDL Line") "xlr.py:28"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "d7d2b446-abdf-5a24-87fa-08d44d71b31c"))
+    (comp
+      (ref "R5")
+      (value "0R")
+      (description "")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "Note") "pad series: 680R with the 150R shunt fitted gives about -20 dB into a mic input")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "RanFrwBog5")
+        (field
+          (name "SKiDL Line") "xlr.py:28"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "48d46834-5579-5c99-9e35-a5b19924a636"))
+    (comp
+      (ref "R6")
+      (value "100k")
+      (description "")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "Note") "holds the minus ends at 0 V so the codec bias and phantom both forward-bias the caps")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "BHn3xx7J8o")
+        (field
+          (name "SKiDL Line") "xlr.py:28"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "d440c225-4f53-5c21-a3f9-8b49e283710f"))
+    (comp
+      (ref "R7")
+      (value "1M")
+      (description "")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "Note") "bleeds phantom charge when unplugged")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "v6IaSJ81vD")
+        (field
+          (name "SKiDL Line") "xlr.py:28"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "b8727d6f-5892-5c6e-aeb2-eb39ab8e24b5"))
+    (comp
+      (ref "R8")
+      (value "DNP 150R")
+      (description "")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "Note") "pad shunt: fit with 680R series parts for a mic-level output")
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "mISZFczeur")
+        (field
+          (name "SKiDL Line") "xlr.py:28"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "1c7cbf1b-f672-5d63-95f4-3540fc0511ee")))
+  (nets
+    (net
+      (code 1)
+      (name "GND")
+      (node
+        (ref "D1")
+        (pin "2"))
+      (node
+        (ref "D2")
+        (pin "2"))
+      (node
+        (ref "J1")
+        (pin "1"))
+      (node
+        (ref "J1")
+        (pin "MP"))
+      (node
+        (ref "J2")
+        (pin "1"))
+      (node
+        (ref "R1")
+        (pin "2"))
+      (node
+        (ref "R3")
+        (pin "2"))
+      (node
+        (ref "R4")
+        (pin "2"))
+      (node
+        (ref "R6")
+        (pin "2"))
+      (node
+        (ref "R7")
+        (pin "2")))
+    (net
+      (code 2)
+      (name "IN_COLD")
+      (node
+        (ref "J1")
+        (pin "3"))
+      (node
+        (ref "R5")
+        (pin "1")))
+    (net
+      (code 3)
+      (name "IN_HOT")
+      (node
+        (ref "J1")
+        (pin "2"))
+      (node
+        (ref "R2")
+        (pin "1")))
+    (net
+      (code 4)
+      (name "MID_COLD")
+      (node
+        (ref "C3")
+        (pin "2"))
+      (node
+        (ref "C4")
+        (pin "2"))
+      (node
+        (ref "R6")
+        (pin "1")))
+    (net
+      (code 5)
+      (name "MID_HOT")
+      (node
+        (ref "C1")
+        (pin "2"))
+      (node
+        (ref "C2")
+        (pin "2"))
+      (node
+        (ref "R3")
+        (pin "1")))
+    (net
+      (code 6)
+      (name "PAD_COLD")
+      (node
+        (ref "C3")
+        (pin "1"))
+      (node
+        (ref "R5")
+        (pin "2"))
+      (node
+        (ref "R8")
+        (pin "2")))
+    (net
+      (code 7)
+      (name "PAD_HOT")
+      (node
+        (ref "C1")
+        (pin "1"))
+      (node
+        (ref "R2")
+        (pin "2"))
+      (node
+        (ref "R8")
+        (pin "1")))
+    (net
+      (code 8)
+      (name "XLR_COLD")
+      (node
+        (ref "C4")
+        (pin "1"))
+      (node
+        (ref "D2")
+        (pin "1"))
+      (node
+        (ref "J2")
+        (pin "3"))
+      (node
+        (ref "R7")
+        (pin "1")))
+    (net
+      (code 9)
+      (name "XLR_HOT")
+      (node
+        (ref "C2")
+        (pin "1"))
+      (node
+        (ref "D1")
+        (pin "1"))
+      (node
+        (ref "J2")
+        (pin "2"))
+      (node
+        (ref "R4")
+        (pin "1")))
+    (net
+      (code 10)
+      (name "XLR_SHELL")
+      (node
+        (ref "J2")
+        (pin "G"))
+      (node
+        (ref "R1")
+        (pin "1")))))

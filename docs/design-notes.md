@@ -51,7 +51,7 @@ Everything that leaves the board plugs into a white latching JST GH header (SM0x
 | Ref | Pins | Contents |
 | --- | --- | --- |
 | J2 | 3 | Battery: 1 VBAT+, 2 GND, 3 NTC |
-| J5 | 3 | XLR out: 1 GND/shield, 2 HOT, 3 COLD (numbered like the XLR). Phantom protection is on this board. |
+| J5 | 3 | XLR out: 1 GND/shield, 2 HOT, 3 COLD (numbered like the XLR). Goes to the XLR jack board. |
 | J6, J8, J9 | 5 each | IR heads rim, centre, spare: 1 VLED, 2 LED cathode, 3 photodiode anode, 4 PD bias (VC1), 5 GND |
 | J10 | 4 | Off-board mic option: MICBIAS, MIC+, MIC−, GND (fit either MK1 or this) |
 | J7 | 8 | Knob and LEDs: ENC_A, ENC_B, ENC_SW, LED_DIN, PMIC LED1, PMIC LED2, VSYS_UI (fused), GND |
@@ -60,7 +60,11 @@ Everything that leaves the board plugs into a white latching JST GH header (SM0x
 
 Off-board power is protected. VLED comes from nPM1300 load switch 2 (battery in, off in standby) through a 50 mA PTC, and the 22 µF reservoir supplies the LED pulses. VSYS to the knob goes through a 200 mA PTC.
 
-XLR output chain per leg: codec → 47 R → BAT54S clamp → 22 R pulse-rated → BAV99 surge clamp → 2 x 10 µF/100 V → 58 V TVS and 1 M bleed → J5. A 3.6 V TVS on CODEC_AVDD absorbs the charge the clamps dump into the rail when phantom is switched on.
+XLR output chain per leg, brain board: codec → 47 R → BAT54S clamp → 22 R pulse-rated → BAV99 surge clamp → J5. A 3.6 V TVS on CODEC_AVDD absorbs the charge the clamps dump into the rail when phantom is switched on.
+
+## XLR jack board (hw/xlr.py, about 30 x 47.5 mm, 2 layers)
+
+A separate small board sits behind a Neutrik NC3MAH male XLR at the end of the J5 pigtail. It holds every part that has to stand off 48 V phantom, so the brain board, the GH clip and the pigtail only carry audio. Per leg: J1 → pad series R (0 R; 680 R plus the 150 R shunt gives about −20 dB) → 47 µF/63 V + 47 µF/63 V electrolytics back to back, minus ends joined and held at 0 V by 100 k → 58 V TVS and 1 M bleed → XLR. Neither cap is ever reverse biased, with phantom on or off. The DC block is 23.5 µF per leg, which gives a corner of about 11 Hz into a 1.2 kΩ mic input. The XLR shell bonds to GND through a 0 R that can become 10 R with 10 nF if a ground loop shows up.
 
 ## Open items
 
@@ -77,7 +81,7 @@ XLR output chain per leg: codec → 47 R → BAT54S clamp → 22 R pulse-rated �
 
 ### Still open
 1. **Antenna pads:** the 1.25 x 2.0 mm pads at 5.5 mm inner spacing were read from Johanson's evaluation-board drawing. Check them against the PDF drawing before fab. Keep a no-copper zone on all layers under and around the antenna.
-2. **Phantom block caps:** still 2 x 10 µF/100 V X7R 1210 per leg. Electrolytic or polymer 47 to 100 µF/63 V parts sound better and aren't microphonic, but each is about 6.3 mm across. They could go on the XLR pigtail end instead. Decide once the enclosure exists.
+2. **XLR jack board caps:** Panasonic EEE-1JA470UP (8 x 10.2 mm, polar) is the placeholder. Check stock and the GH/pigtail voltage rating no longer matters because phantom stops at this board.
 3. **Balletto USB_VBUS** is now sensed from +3V3_USB through 1 k. Firmware must turn LS1 on from the nPM1300 VBUS interrupt.
 4. **IR head architecture:** keep the photodiode on a long analog pigtail, or move the ADPD onto each head (stress test #6).
 5. **RF test point:** Alif uses a U.FL switch (MM8130-2600) between the two matching networks. It is left out here to save space. Add a test pad or the switch if you plan to do conducted RF testing.

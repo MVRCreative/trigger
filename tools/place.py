@@ -163,7 +163,7 @@ FIXED = {
     "J8": (40.6, 3.6, 180, "F"),     # IR head 2 (centre)
     "J9": (51.6, 3.6, 180, "F"),     # IR head 3 (spare)
     # bottom edge: knob/LEDs, mic option, XLR
-    "J7": (31.0, 16.6, 0, "F"),      # knob + LEDs (JST SH)
+    "J7": (31.0, 16.6, 0, "F"),      # knob + LEDs
     "J10": (43.4, 16.4, 0, "F"),     # off-board mic option
     "J5": (53.2, 16.4, 0, "F"),      # XLR pigtail
     "SW1": (63.0, 17.4, 0, "B"),     # wake button, bottom edge

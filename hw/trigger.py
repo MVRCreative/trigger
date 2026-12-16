@@ -370,14 +370,15 @@ C("1u C0G/film-like low-Vcoeff", mm, cod["IN1M"], fp=C0603)
 nc(cod["IN2P"], cod["IN2M"])   # spare input; bring out on rev 1 if wanted
 
 # Balanced line out (OUT1) to the XLR pigtail. The XLR jack can land on a mixer or interface mic input
-# with 48 V phantom switched on, so the protection lives on this board:
+# with 48 V phantom switched on. The codec-side clamps live on this board:
 #   codec OUTx -> 47R build-out -> BAT54S Schottky clamp (fine) -> 22R pulse-rated -> BAV99 clamp (surge,
-#   IFSM ~4 A) -> 2x 10u/100V DC block -> 58 V bidirectional TVS + 1M bleed at the connector.
+#   IFSM ~4 A) -> J5 pigtail -> XLR jack board (hw/xlr.py): pad option, back-to-back electrolytic DC block,
+#   58 V bidirectional TVS + 1M bleed at the XLR.
 #   A 3.6 V TVS on CODEC_AVDD soaks up the charge the clamps dump into the rail on a hot-plug.
 outs = {}
 for ch, leg in (("OUT1P", "HOT"), ("OUT1M", "COLD")):
     a = Net("AUD_" + ch)
-    R("47R", cod[ch], a, note="build-out; raise to ~680R with the pad shunt fitted for a -20 dB mic-level pad")
+    R("47R", cod[ch], a, note="build-out (the -20 dB pad option is on the XLR jack board)")
     cl = Part("Diode", "BAT54S", value="BAT54S", footprint="Package_TO_SOT_SMD:SOT-23")
     cl.fields["Note"] = f"XLR {leg}: clamps phantom hot-plug transients to AVDD/GND on the codec side"
     cl["A"] += gnd
@@ -391,20 +392,12 @@ for ch, leg in (("OUT1P", "HOT"), ("OUT1M", "COLD")):
     sc[1] += gnd
     sc[2] += avdd
     sc[3] += b
-    x = Net("XLR_" + leg)
-    C("10u/100V X7R", b, x, fp=C1210, note="phantom DC block (100 V). X7R loses ~50% at 48 V bias")
-    C("10u/100V X7R", b, x, fp=C1210, note="second block cap: keeps the corner under ~20 Hz into a 1.2k mic input with phantom on")
-    R("1M", x, gnd, note="discharges the block cap when unplugged")
-    tvs = Part("Device", "D_TVS", value="SMF58CA", footprint="Diode_SMD:D_SOD-123F")
-    tvs.fields["Note"] = "58 V standoff bidirectional TVS (phantom max 52.8 V)"
-    tvs[1] += x
-    tvs[2] += gnd
-    outs[leg] = x
+    outs[leg] = b
 rt = Part("Device", "D_TVS", value="SMF3.6A (uni)", footprint="Diode_SMD:D_SOD-123F")
 rt.fields["Note"] = "CODEC_AVDD rail clamp for phantom hot-plug charge dump"
 rt[1] += gnd
 rt[2] += avdd
-R("DNP", outs["HOT"], outs["COLD"], note="pad shunt: fit ~150R with 680R series for -20 dB into mic inputs")
+# DC block caps, 58 V TVS, bleed and pad live on the XLR jack board (hw/xlr.py), so the pigtail never carries phantom DC
 nc(cod["OUT2P"], cod["OUT2M"])   # second output unused on rev 0
 
 # ------------------------------------------------------------------ Optical AFE ADPD4100

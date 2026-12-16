@@ -1,0 +1,193 @@
+** Drc report for xlr.kicad_pcb **
+** Created on 2026-12-16T19:30:30+0000 **
+** Report includes: Errors, Warnings **
+
+** Found 23 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(102.2300 mm, 147.6000 mm): Segment of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(127.7700 mm, 147.6000 mm): Segment of J2 on F.Silkscreen
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'.
+    Local override; warning
+    @(118.5000 mm, 112.0000 mm): Footprint C2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Audio'.
+    Local override; warning
+    @(111.3400 mm, 129.7000 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'.
+    Local override; warning
+    @(126.8000 mm, 109.5000 mm): Footprint D1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
+    Local override; warning
+    @(112.5000 mm, 122.0000 mm): Footprint R6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
+    Local override; warning
+    @(106.0000 mm, 102.2000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
+    Local override; warning
+    @(126.8000 mm, 114.5000 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'.
+    Local override; warning
+    @(106.5000 mm, 112.0000 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
+    Local override; warning
+    @(106.0000 mm, 105.0000 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'.
+    Local override; warning
+    @(106.5000 mm, 122.0000 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
+    Local override; warning
+    @(126.8000 mm, 124.5000 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
+    Local override; warning
+    @(102.4000 mm, 103.6000 mm): Footprint R8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'.
+    Local override; warning
+    @(118.5000 mm, 122.0000 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
+    Local override; warning
+    @(125.0000 mm, 103.6000 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
+    Local override; warning
+    @(112.5000 mm, 112.0000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'.
+    Local override; warning
+    @(126.8000 mm, 119.5000 mm): Footprint D2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_JST'.
+    Local override; warning
+    @(115.0000 mm, 103.6000 mm): Footprint J1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(111.0700 mm, 122.0000 mm): Reference field of R6
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(111.0700 mm, 112.0000 mm): Reference field of R3
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.1500 mm, 126.7000 mm): Reference field of J2
+    @(121.6956 mm, 126.2600 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.0000 mm, 107.5000 mm): Reference field of J1
+    @(121.6956 mm, 107.7400 mm): Segment of C2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(103.3044 mm, 116.2600 mm): Segment of C1 on F.Silkscreen
+    @(106.5000 mm, 116.8000 mm): Reference field of C3
+
+** Found 27 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(111.3400 mm, 129.7000 mm): PTH pad 1 [GND] of J2
+    @(112.5000 mm, 121.1750 mm): Pad 2 [GND] of R6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(111.9000 mm, 102.2500 mm): Pad MP [GND] of J1 on F.Cu
+    @(116.2500 mm, 105.4500 mm): Pad 1 [GND] of J1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.5000 mm, 121.1750 mm): Pad 2 [GND] of R6 on F.Cu
+    @(112.5000 mm, 111.1750 mm): Pad 2 [GND] of R3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(116.2500 mm, 105.4500 mm): Pad 1 [GND] of J1 on F.Cu
+    @(118.1000 mm, 102.2500 mm): Pad MP [GND] of J1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(116.2500 mm, 105.4500 mm): Pad 1 [GND] of J1 on F.Cu
+    @(112.5000 mm, 111.1750 mm): Pad 2 [GND] of R3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(125.8250 mm, 103.6000 mm): Pad 2 [GND] of R1 on F.Cu
+    @(118.1000 mm, 102.2500 mm): Pad MP [GND] of J1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.8000 mm, 108.1000 mm): Pad 2 [GND] of D1 on F.Cu
+    @(125.8250 mm, 103.6000 mm): Pad 2 [GND] of R1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.8000 mm, 113.6750 mm): Pad 2 [GND] of R4 on F.Cu
+    @(126.8000 mm, 108.1000 mm): Pad 2 [GND] of D1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.8000 mm, 118.1000 mm): Pad 2 [GND] of D2 on F.Cu
+    @(126.8000 mm, 113.6750 mm): Pad 2 [GND] of R4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.8000 mm, 123.6750 mm): Pad 2 [GND] of R7 on F.Cu
+    @(126.8000 mm, 118.1000 mm): Pad 2 [GND] of D2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.1750 mm, 105.0000 mm): Pad 1 [IN_COLD] of R5 on F.Cu
+    @(113.7500 mm, 105.4500 mm): Pad 3 [IN_COLD] of J1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.1750 mm, 102.2000 mm): Pad 1 [IN_HOT] of R2 on F.Cu
+    @(115.0000 mm, 105.4500 mm): Pad 2 [IN_HOT] of J1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(109.7500 mm, 122.0000 mm): Pad 2 [MID_COLD] of C3 on F.Cu
+    @(112.5000 mm, 122.8250 mm): Pad 1 [MID_COLD] of R6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.5000 mm, 122.8250 mm): Pad 1 [MID_COLD] of R6 on F.Cu
+    @(115.2500 mm, 122.0000 mm): Pad 2 [MID_COLD] of C4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(109.7500 mm, 112.0000 mm): Pad 2 [MID_HOT] of C1 on F.Cu
+    @(112.5000 mm, 112.8250 mm): Pad 1 [MID_HOT] of R3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.5000 mm, 112.8250 mm): Pad 1 [MID_HOT] of R3 on F.Cu
+    @(115.2500 mm, 112.0000 mm): Pad 2 [MID_HOT] of C2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.2500 mm, 122.0000 mm): Pad 1 [PAD_COLD] of C3 on F.Cu
+    @(106.8250 mm, 105.0000 mm): Pad 2 [PAD_COLD] of R5 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.8250 mm, 105.0000 mm): Pad 2 [PAD_COLD] of R5 on F.Cu
+    @(102.4000 mm, 102.7750 mm): Pad 2 [PAD_COLD] of R8 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.4000 mm, 104.4250 mm): Pad 1 [PAD_HOT] of R8 on F.Cu
+    @(103.2500 mm, 112.0000 mm): Pad 1 [PAD_HOT] of C1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.8250 mm, 102.2000 mm): Pad 2 [PAD_HOT] of R2 on F.Cu
+    @(102.4000 mm, 104.4250 mm): Pad 1 [PAD_HOT] of R8 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(121.7500 mm, 122.0000 mm): Pad 1 [XLR_COLD] of C4 on F.Cu
+    @(115.1500 mm, 129.7000 mm): PTH pad 3 [XLR_COLD] of J2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.8000 mm, 120.9000 mm): Pad 1 [XLR_COLD] of D2 on F.Cu
+    @(121.7500 mm, 122.0000 mm): Pad 1 [XLR_COLD] of C4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.8000 mm, 125.3250 mm): Pad 1 [XLR_COLD] of R7 on F.Cu
+    @(126.8000 mm, 120.9000 mm): Pad 1 [XLR_COLD] of D2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(118.9600 mm, 129.7000 mm): PTH pad 2 [XLR_HOT] of J2
+    @(126.8000 mm, 115.3250 mm): Pad 1 [XLR_HOT] of R4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.8000 mm, 110.9000 mm): Pad 1 [XLR_HOT] of D1 on F.Cu
+    @(121.7500 mm, 112.0000 mm): Pad 1 [XLR_HOT] of C2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.8000 mm, 115.3250 mm): Pad 1 [XLR_HOT] of R4 on F.Cu
+    @(126.8000 mm, 110.9000 mm): Pad 1 [XLR_HOT] of D1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(115.1500 mm, 134.7800 mm): PTH pad G [XLR_SHELL] of J2
+    @(124.1750 mm, 103.6000 mm): Pad 1 [XLR_SHELL] of R1 on F.Cu
+
+** Found 0 Footprint errors **
+
+** End of Report **
