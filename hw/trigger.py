@@ -1,0 +1,468 @@
+"""Trigger brain board, rev 0 (draft): schematic source in SKiDL.
+
+Generates hw/trigger.net (KiCad netlist) and the KiCad schematic.
+Every power-pin treatment follows the vendor guides cited in docs/design-notes.md.
+
+Run:  python hw/trigger.py
+"""
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+os.environ.setdefault("KICAD7_SYMBOL_DIR", "/usr/share/kicad/symbols")
+os.environ.setdefault("KICAD7_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
+
+from skidl import *  # noqa: E402
+
+set_default_tool(KICAD7)
+lib_search_paths[KICAD7].append(os.path.join(HERE, "lib"))
+TRG = "trigger.kicad_sym"
+
+R0402 = "Resistor_SMD:R_0402_1005Metric"
+C0402 = "Capacitor_SMD:C_0402_1005Metric"
+C0603 = "Capacitor_SMD:C_0603_1608Metric"
+C0805 = "Capacitor_SMD:C_0805_2012Metric"
+C1210 = "Capacitor_SMD:C_1210_3225Metric"
+
+
+def R(value, a, b, fp=R0402, note=""):
+    r = Part("Device", "R_Small", value=value, footprint=fp)
+    if note:
+        r.fields["Note"] = note
+    r[1] += a
+    r[2] += b
+    return r
+
+
+def C(value, a, b=None, fp=C0402, note=""):
+    c = Part("Device", "C_Small", value=value, footprint=fp)
+    if note:
+        c.fields["Note"] = note
+    c[1] += a
+    c[2] += b if b is not None else gnd
+    return c
+
+
+def nc(*pins):
+    for p in pins:
+        p += NC
+
+
+# ------------------------------------------------------------------ nets
+gnd = Net("GND")
+vbus = Net("VBUS")            # USB 5 V
+vsys = Net("VSYS")            # nPM1300 system rail (battery or USB)
+vbat = Net("VBAT")            # battery +
+v1v8 = Net("+1V8")            # BUCK1: Balletto (all inputs), all logic
+v3v3 = Net("+3V3")            # BUCK2: codec AVDD; source for USB PHY switch
+v3v3_usb = Net("+3V3_USB")    # LSOUT1: Balletto VDD_USB_3V3, enabled by firmware after boot
+v0v8 = Net("+0V8_CORE")       # Balletto internal buck output
+for n in (gnd, vbus, vsys, vbat, v1v8, v3v3, v3v3_usb, v0v8):
+    n.drive = POWER
+
+sda, scl = Net("I2C_SDA"), Net("I2C_SCL")
+usb_dp, usb_dm = Net("USB_DP"), Net("USB_DM")
+por_n = Net("POR_N")
+
+# ------------------------------------------------------------------ USB-C
+j_usb = Part("Connector", "USB_C_Receptacle_USB2.0_16P", ref="J1",
+             footprint="Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")
+j_usb["VBUS"] += vbus
+j_usb["GND"] += gnd
+j_usb["SHIELD"] += gnd
+cc1, cc2 = Net("USB_CC1"), Net("USB_CC2")
+j_usb["CC1"] += cc1
+j_usb["CC2"] += cc2
+j_usb["D+"] += usb_dp
+j_usb["D-"] += usb_dm
+nc(j_usb["SBU1"], j_usb["SBU2"])
+
+esd = Part("Power_Protection", "USBLC6-2SC6", ref="D1", footprint="Package_TO_SOT_SMD:SOT-23-6")
+esd["I/O1"] += usb_dp
+esd["I/O2"] += usb_dm
+esd["VBUS"] += vbus
+esd["GND"] += gnd
+
+# ------------------------------------------------------------------ PMIC (nPM1300)
+pm = Part(TRG, "nPM1300-QEAA", ref="U2")
+pm["VBUS"] += vbus
+C("1u/25V", vbus, fp=C0603)
+pm["VBUSOUT"] += Net("VBUSOUT")
+C("1u/10V", pm["VBUSOUT"], fp=C0603, note="VBUSOUT decoupling (flagged by Flux review)")
+pm["CC1"] += cc1
+pm["CC2"] += cc2
+pm["VBAT"] += vbat
+C("10u", vbat, fp=C0603)
+pm["VSYS"] += vsys
+pm["PVDD"] += vsys
+C("10u", vsys, fp=C0603)
+C("10u", pm["PVDD"], fp=C0603)
+pm["PVSS1"] += gnd
+pm["PVSS2"] += gnd
+pm["AVSS"] += gnd
+
+sw1, sw2 = Net("PMIC_SW1"), Net("PMIC_SW2")
+pm["SW1"] += sw1
+pm["SW2"] += sw2
+l1 = Part("Device", "L_Small", value="2.2uH DCR<400m", footprint="Inductor_SMD:L_0805_2012Metric")
+l1[1] += sw1
+l1[2] += v1v8
+l2 = Part("Device", "L_Small", value="2.2uH DCR<400m", footprint="Inductor_SMD:L_0805_2012Metric")
+l2[1] += sw2
+l2[2] += v3v3
+pm["VOUT1"] += v1v8
+pm["VOUT2"] += v3v3
+C("10u", v1v8, fp=C0603)
+C("10u", v3v3, fp=C0603)
+R("47k 1%", pm["VSET1"], gnd, note="BUCK1 = 1.8 V")
+R("330k 1%", pm["VSET2"], gnd, note="BUCK2 = 3.3 V (dropout below ~3.4 V battery; codec AVDD min 3.0 V)")
+
+pm["LSIN1/VINLDO1"] += v3v3
+pm["LSOUT1/VOUTLDO1"] += v3v3_usb
+C("2.2u", v3v3_usb, fp=C0603)
+nc(pm["LSIN2/VINLDO2"], pm["LSOUT2/VOUTLDO2"])   # VERIFY Nordic guidance for unused LS2
+
+pm["VDDIO"] += v1v8
+C("100n", v1v8)
+pm["SDA"] += sda
+pm["SCL"] += scl
+pmic_int = Net("PMIC_INT")
+pm["GPIO0"] += pmic_int
+nc(pm["GPIO1"], pm["GPIO2"], pm["GPIO3"], pm["GPIO4"])
+
+ntc = Net("BAT_NTC")
+pm["NTC"] += ntc
+shphld = Net("SHPHLD")
+pm["SHPHLD"] += shphld
+sw_wake = Part("Switch", "SW_Push", ref="SW1", value="WAKE", footprint="Button_Switch_SMD:Panasonic_EVQPUL_EVQPUC")
+sw_wake[1] += shphld
+sw_wake[2] += gnd
+
+# Charge LED on LED0 (sink), powered from VSYS
+led_chg = Part("Device", "LED_Small", value="CHG red", footprint="LED_SMD:LED_0402_1005Metric")
+led_chg_a = Net("LED_CHG_A")
+R("1k", vsys, led_chg_a)
+led_chg["A"] += led_chg_a
+led_chg["K"] += pm["LED0"]
+led1, led2 = Net("PMIC_LED1"), Net("PMIC_LED2")
+pm["LED1"] += led1
+pm["LED2"] += led2
+
+# Battery connector: 1 VBAT+, 2 GND, 3 NTC (10k 3380K in pack)
+j_bat = Part("Connector_Generic_MountingPin", "Conn_01x03_MountingPin", ref="J2", value="BATTERY",
+             footprint="Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal")
+j_bat[1] += vbat
+j_bat[2] += gnd
+j_bat[3] += ntc
+
+# ------------------------------------------------------------------ Balletto B1
+u = Part(TRG, "AB1C1F4M51820PH0", ref="U1")
+vss_names = ["VSS", "VSS_ANA", "VSS_BUCK", "VSS_TEST"]
+for nm in vss_names:
+    u[nm] += gnd
+
+# 1.8 V-only system (AAPN0041 4.3, Fig 6): VDD_MAIN, VDD_BUCK, VDD_IO_1V8 on the same rail
+u["VDD_MAIN"] += v1v8
+u["VDD_BUCK"] += v1v8
+u["VDD_IO_1V8"] += v1v8
+C("1u X7R", u["VDD_MAIN"], note="VDD_MAIN")
+C("100n X7R", u["VDD_BUCK"], note="VDD_BUCK")
+C("10u X5R", u["VDD_BUCK"], fp=C0603, note="VDD_BUCK bulk")
+C("100n X7R", u["VDD_IO_1V8"], note="VDD_IO_1V8")
+nc(u["VDD_IO_FLEX"])   # flex I/O (P1_3-P1_7, P15_0) unused: leave floating (AAPN0041 4.2)
+
+# Internal 0.8 V buck (AAPN0041 4.1)
+vsw = Net("B1_VSW")
+u["VSW"] += vsw
+lb = Part("Device", "L_Small", value="2.2uH 1.5A Murata DFE252012F-2R2M=P2", footprint="Inductor_SMD:L_1008_2520Metric")
+lb[1] += vsw
+lb[2] += v0v8
+u["VREG_CORE_0V8"] += v0v8
+C("10u X5R", v0v8, fp=C0603, note="VREG_CORE_0V8 bulk")
+u["VDD_CORE_0V8"] += v0v8
+C("100n X7R", v0v8, note="VDD_CORE_0V8 F7")
+C("100n X7R", v0v8, note="VDD_CORE_0V8 N3")
+
+lna = Net("B1_VDD_LNAPA_0V8")
+u["VDD_LNAPA_0V8"] += lna
+fb = Part("Device", "FerriteBead_Small", value="BLM15EG121SN1D", footprint="Inductor_SMD:L_0402_1005Metric")
+fb[1] += v0v8
+fb[2] += lna
+R("1R", v0v8, lna, note="in parallel with ferrite (AAPN0041)")
+C("4.7u X5R", lna, fp=C0603)
+
+sx = Net("B1_VDD_SX_0V8")
+u["VDD_SX_0V8"] += sx
+R("10R", v0v8, sx)
+C("2.2u X5R", sx, fp=C0603)
+
+trx = Net("B1_VDD_TRX_0V8")
+u["VDD_TRX_0V8"] += trx
+R("DNP choke", v0v8, trx, note="DNI per AAPN0041: not bypassed at this time")
+C("DNP", trx, note="DNI per AAPN0041")
+
+u["VREG_DIG_1V8"] += Net("B1_VREG_DIG_1V8")
+C("1u X7R", u["VREG_DIG_1V8"])
+u["VREG_LP_1V8"] += Net("B1_VREG_LP_1V8")
+C("100n X7R", u["VREG_LP_1V8"])
+aon = Net("B1_VREG_AON")
+aon_rc = Net("B1_AON_RC")
+u["VREG_AON"] += aon
+R("1k", aon, aon_rc)
+C("1u X7R", aon_rc)
+u["VREF_P"] += Net("B1_VREF_P")
+C("1u X7R", u["VREF_P"])
+nc(u["VDD_MIPI_0V8"], u["VREG_MIPI_1V8"], u["MIPI_REXT"], u["MIPIDSI_0_P"], u["MIPIDSI_0_N"],
+   u["MIPIDSI_C_P"], u["MIPIDSI_C_N"], u["NC"], u["RFOUT_HPTX"])
+R("0R", u["AMUX_P"], gnd, note="AMUX_P to GND through 0R (AAPN0041 4.8)")
+
+# Reset: BOR supervisor on VDD_MAIN (AAPN0041 5)
+sup = Part(TRG, "STM1061N17WX6F", ref="U7")
+sup["VCC"] += v1v8
+sup["VSS"] += gnd
+sup["OUT"] += por_n
+u["POR_N"] += por_n
+R("100k", por_n, v1v8)
+
+# Crystals: 38.4 MHz and 32.768 kHz, 6 pF load, no external load caps (internal trim)
+y1 = Part("Device", "Crystal_GND24", ref="Y1", value="38.4MHz 6pF ABM11W-38.4000MHZ-6-D1X-T3 (VERIFY)",
+          footprint="Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm")
+y1[1] += u["HFXO_P"]
+y1[3] += u["HFXO_N"]
+y1[2] += gnd
+y1[4] += gnd
+y2 = Part("Device", "Crystal", ref="Y2", value="32.768kHz 6pF (VERIFY part)", footprint="Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm")
+y2[1] += u["LFXO_P"]
+y2[2] += u["LFXO_N"]
+
+# RF: low-power mode on RFIO_TRX; universal pi matches at MCU and at antenna (values from DK-B1 220-00315-D)
+rf0, rf1, rf2 = Net("RF_MCU"), Net("RF_LINE"), Net("RF_ANT")
+u["RFIO_TRX"] += rf0
+C("DNP shunt", rf0, note="MCU match shunt, value TBD from DK-B1")
+L_m = Part("Device", "L_Small", value="0R/TBD", footprint="Inductor_SMD:L_0402_1005Metric")
+L_m[1] += rf0
+L_m[2] += rf1
+C("DNP shunt", rf1, note="MCU match shunt, value TBD")
+C("DNP shunt", rf1, note="Antenna match shunt, value TBD from Johanson")
+L_a = Part("Device", "L_Small", value="0R/TBD", footprint="Inductor_SMD:L_0402_1005Metric")
+L_a[1] += rf1
+L_a[2] += rf2
+C("DNP shunt", rf2, note="Antenna match shunt")
+ant = Part(TRG, "2450AT43A100", ref="AE1")
+ant["FEED"] += rf2
+ant["NC"] += NC
+
+# USB device
+u["USB_DP"] += usb_dp
+u["USB_DM"] += usb_dm
+R("10k", vbus, u["USB_VBUS"], note="series limit on VBUS sense; VERIFY with Alif")
+R("200R 1%", u["USB_REXT"], gnd, note="USB PHY calibration (ADTS0009)")
+u["VDD_USB_3V3"] += v3v3_usb
+C("1u X7R", v3v3_usb)
+
+# Debug: Tag-Connect TC2030 (SWD) + SEUART pads
+swdio, swclk, nsrst = Net("SWDIO"), Net("SWCLK"), Net("NSRST")
+se_rx, se_tx = Net("SEUART_RX"), Net("SEUART_TX")
+u["P1_0"] += swdio   # JTAG_TMS / SWDIO (function 1)
+u["P0_7"] += swclk   # JTAG_TCK / SWCLK (function 1)
+u["P2_2"] += nsrst   # NSRST (AAPN0041 4.6)
+R("20k", nsrst, v1v8)
+u["P0_0"] += se_rx   # SEUART_RX_A (function 1)
+u["P0_1"] += se_tx   # SEUART_TX_A (function 1)
+R("100k", se_rx, v1v8)
+tc = Part("Connector_Generic", "Conn_02x03_Odd_Even", ref="J3", value="TC2030 SWD",
+          footprint="Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical")
+tc[1] += v1v8
+tc[2] += swdio
+tc[3] += nsrst
+tc[4] += swclk
+tc[5] += gnd
+tc[6] += NC
+j_se = Part("Connector_Generic", "Conn_01x03", ref="J4", value="SEUART 1V8",
+            footprint="Connector_PinHeader_1.00mm:PinHeader_1x03_P1.00mm_Vertical")
+j_se[1] += se_tx
+j_se[2] += se_rx
+j_se[3] += gnd
+
+# I2C0 group C (P7_0 SDA, P7_1 SCL, function 4)
+u["P7_0"] += sda
+u["P7_1"] += scl
+R("4.7k", sda, v1v8)
+R("4.7k", scl, v1v8)
+
+# Interrupts / GPIO
+adpd_int, acc_int, codec_irq = Net("ADPD_INT"), Net("ACC_INT1"), Net("CODEC_IRQ")
+u["P0_4"] += adpd_int
+u["P0_5"] += acc_int
+u["P0_6"] += pmic_int
+u["P4_4"] += codec_irq
+R("100k", pmic_int, v1v8)
+
+# ------------------------------------------------------------------ Audio codec TAC5112
+cod = Part(TRG, "TAC5112IRGER", ref="U3")
+avdd = Net("CODEC_AVDD")
+fbA = Part("Device", "FerriteBead_Small", value="600R@100MHz", footprint="Inductor_SMD:L_0402_1005Metric")
+fbA[1] += v3v3
+fbA[2] += avdd
+cod["AVDD"] += avdd
+C("100n", avdd)
+C("10u", avdd, fp=C0603)
+cod["IOVDD"] += v1v8
+C("100n", cod["IOVDD"])
+C("10u", cod["IOVDD"], fp=C0603)
+cod["DREG"] += Net("CODEC_DREG")
+C("100n", cod["DREG"])
+C("10u", cod["DREG"], fp=C0603)
+cod["VREF"] += Net("CODEC_VREF")
+C("1u", cod["VREF"])
+micbias = Net("MICBIAS")
+cod["MICBIAS"] += micbias
+C("1u", micbias, note="MICBIAS set to 2.75 V in firmware: powers the mic (IM70A135 VDD max 3.0 V)")
+cod["ADDR"] += gnd   # I2C address 0x50
+cod["VSS"] += gnd
+cod["VSS_EP"] += gnd
+cod["SCL"] += scl
+cod["SDA"] += sda
+# I2S0 group B: P2_4 SDI, P2_5 SDO, P2_6 SCLK, P2_7 WS (function 2)
+i2s_bclk, i2s_fs, i2s_to_mcu, i2s_to_codec = Net("I2S_BCLK"), Net("I2S_FSYNC"), Net("I2S_CODEC_DOUT"), Net("I2S_CODEC_DIN")
+cod["BCLK"] += i2s_bclk
+cod["FSYNC"] += i2s_fs
+cod["DOUT"] += i2s_to_mcu
+cod["DIN"] += i2s_to_codec
+u["P2_6"] += i2s_bclk
+u["P2_7"] += i2s_fs
+u["P2_4"] += i2s_to_mcu
+u["P2_5"] += i2s_to_codec
+cod["GPIO1"] += codec_irq
+nc(cod["GPIO2"], cod["GPO1"], cod["GPI1"])
+
+# Gating mic, differential into IN1
+mic = Part(TRG, "IM70A135V01", ref="MK1")
+mic["VDD"] += micbias
+C("100n", micbias, note="at mic VDD pin")
+mic["GND"] += gnd
+mp, mm = Net("MIC_P"), Net("MIC_M")
+mic["OUT+"] += mp
+mic["OUT-"] += mm
+C("1u C0G/film-like low-Vcoeff", mp, cod["IN1P"], fp=C0603)
+C("1u C0G/film-like low-Vcoeff", mm, cod["IN1M"], fp=C0603)
+nc(cod["IN2P"], cod["IN2M"])   # spare input; bring out on rev 1 if wanted
+
+# Balanced outputs to the XLR/carrier connector (phantom protection on carrier)
+outs = {}
+for ch in ("OUT1P", "OUT1M", "OUT2P", "OUT2M"):
+    n = Net("AUD_" + ch)
+    R("47R", cod[ch], n, note="output build-out resistor")
+    outs[ch] = n
+
+# ------------------------------------------------------------------ Optical AFE ADPD4100
+ad = Part(TRG, "ADPD4100BCBZR7", ref="U4")
+for p in ("AVDD", "DVDD1", "DVDD2", "IOVDD"):
+    ad[p] += v1v8
+    C("100n", ad[p], note=f"ADPD {p}")
+C("10u", v1v8, fp=C0603, note="ADPD bulk")
+ad["VREF"] += Net("ADPD_VREF")
+C("1u", ad["VREF"])
+for p in ("AGND", "DGND", "IOGND", "LGND"):
+    ad[p] += gnd
+# SPI1 group B: P6_1 MISO, P6_2 MOSI, P6_3 SCLK, P6_4 SS0 (function 3)
+for b1pin, adpin, name in (("P6_1", "MISO", "ADPD_MISO"), ("P6_2", "MOSI", "ADPD_MOSI"),
+                           ("P6_3", "SCLK", "ADPD_SCLK"), ("P6_4", "CS_N", "ADPD_CS_N")):
+    n = Net(name)
+    u[b1pin] += n
+    ad[adpin] += n
+ad["GPIO0"] += adpd_int
+nc(ad["GPIO1"], ad["GPIO2"], ad["GPIO3"])
+# IR heads: LED anodes from VBAT (LEDxx pin stays < 3.6 V), cathodes to LED1A/LED2A/LED3A,
+# photodiode anodes to IN1/IN2/IN3, cathodes to VC1 bias. Zone 3 is a spare head.
+vled = Net("VLED")
+R("0R", vbat, vled, fp="Resistor_SMD:R_0603_1608Metric", note="VLED from battery; option to feed from +3V3")
+C("22u", vled, fp=C0805, note="LED pulse reservoir (size per ADPD Eq. 1)")
+ir_nets = {}
+for z, (ledpin, inpin) in enumerate((("LED1A", "IN1"), ("LED2A", "IN2"), ("LED3A", "IN3")), start=1):
+    k = Net(f"IR{z}_LED_K")
+    a = Net(f"IR{z}_PD_A")
+    ad[ledpin] += k
+    ad[inpin] += a
+    ir_nets[z] = (k, a)
+nc(ad["LED1B"], ad["LED2B"], ad["LED3B"], ad["LED4A"], ad["LED4B"],
+   ad["IN4"], ad["IN5"], ad["IN6"], ad["IN7"], ad["IN8"], ad["VC2"])
+vc1 = Net("PD_BIAS_VC1")
+ad["VC1"] += vc1
+
+# ------------------------------------------------------------------ Accelerometer LIS2DW12 (I2C)
+acc = Part(TRG, "LIS2DW12TR", ref="U5")
+acc["VDD"] += v1v8
+acc["VDD_IO"] += v1v8
+C("100n", acc["VDD"], note="LIS2DW12 VDD")
+acc["GND"] += gnd
+acc["RES"] += gnd
+acc["NC"] += gnd
+acc["CS"] += v1v8         # I2C mode
+acc["SDO/SA0"] += gnd     # address 0x18
+acc["SCL/SPC"] += scl
+acc["SDA/SDI/SDO"] += sda
+acc["INT1"] += acc_int
+nc(acc["INT2"])
+
+# ------------------------------------------------------------------ QSPI flash W25Q512NW (OSPI0 group A)
+fl = Part(TRG, "W25Q512NWEIQ", ref="U6")
+fl["VCC"] += v1v8
+C("100n", fl["VCC"], note="flash VCC")
+fl["GND"] += gnd
+fl["EP"] += gnd
+# OSPI0_A: P0_2 SS0 (f2), P4_2 SCLK (f2), P3_0..P3_3 D0..D3 (f1)
+for b1pin, flpin, name in (("P0_2", "CS_N", "FLASH_CS_N"), ("P4_2", "CLK", "FLASH_CLK"),
+                           ("P3_0", "DI/IO0", "FLASH_IO0"), ("P3_1", "DO/IO1", "FLASH_IO1"),
+                           ("P3_2", "/WP/IO2", "FLASH_IO2"), ("P3_3", "/HOLD/IO3", "FLASH_IO3")):
+    n = Net(name)
+    u[b1pin] += n
+    fl[flpin] += n
+R("10k", fl["CS_N"], v1v8)
+
+# ------------------------------------------------------------------ Carrier connectors (rev 0: JST-SH)
+# J5 XLR / audio: OUT1P, OUT1M, GND, OUT2P, OUT2M, GND
+j_aud = Part("Connector_Generic_MountingPin", "Conn_01x06_MountingPin", ref="J5", value="AUDIO OUT (to XLR via phantom protection)",
+             footprint="Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal")
+for i, n in enumerate((outs["OUT1P"], outs["OUT1M"], gnd, outs["OUT2P"], outs["OUT2M"], gnd), start=1):
+    j_aud[i] += n
+# J6 IR heads: VLED, IR1_K, IR1_A, IR2_K, IR2_A, IR3_K, IR3_A, VC1
+j_ir = Part("Connector_Generic_MountingPin", "Conn_01x08_MountingPin", ref="J6", value="IR HEADS",
+            footprint="Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal")
+for i, n in enumerate((vled, ir_nets[1][0], ir_nets[1][1], ir_nets[2][0], ir_nets[2][1],
+                       ir_nets[3][0], ir_nets[3][1], vc1), start=1):
+    j_ir[i] += n
+# J7 knob + LEDs: ENC_A, ENC_B, ENC_SW, LED_DIN, PMIC_LED1, PMIC_LED2, VSYS, GND
+enc_a, enc_b, enc_sw, led_din = Net("ENC_A"), Net("ENC_B"), Net("ENC_SW"), Net("LED_DIN")
+u["P4_0"] += enc_a     # UT0_T0_A (QEC, function 4)
+u["P4_1"] += enc_b     # UT0_T1_A (QEC, function 4)
+u["P4_3"] += enc_sw
+u["P4_5"] += led_din   # 1.8 V: level-shift on carrier for addressable LEDs
+for n in (enc_a, enc_b, enc_sw):
+    R("10k", n, v1v8)
+j_ui = Part("Connector_Generic_MountingPin", "Conn_01x08_MountingPin", ref="J7", value="KNOB + LEDS",
+            footprint="Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal")
+for i, n in enumerate((enc_a, enc_b, enc_sw, led_din, led1, led2, vsys, gnd), start=1):
+    j_ui[i] += n
+
+for j in (j_bat, j_aud, j_ir, j_ui):
+    for pin in j.pins:
+        if pin.num == "MP":
+            pin += gnd
+
+# Unused Balletto GPIOs
+used = {p.name for p in u.pins if p.nets and p.name.startswith("P")}
+for p in u.pins:
+    if p.name.startswith("P") and not p.nets:
+        p += NC
+
+if __name__ == "__main__":
+    generate_netlist(file_=os.path.join(HERE, "trigger.net"))
+    # Schematic-only power flags (rails sourced through inductors, ferrites, resistors or the battery).
+    # Added after the netlist so they never reach the PCB.
+    for n in (v1v8, v3v3, vbat, vbus, lna, sx, trx, avdd, gnd):
+        pf = Part("power", "PWR_FLAG")
+        pf[1] += n
+    try:
+        generate_schematic(filepath=HERE, top_name="trigger", title="Trigger brain board rev 0 (draft)", mode="labels", seed=1)
+    except Exception as e:  # schematic drawing is best-effort; the netlist is the source of truth
+        print("schematic generation failed:", repr(e))

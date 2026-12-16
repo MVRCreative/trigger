@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "trigger")(type "KiCad")(uri "${KIPRJMOD}/lib/trigger.pretty")(options "")(descr "Trigger custom footprints"))
+)

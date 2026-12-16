@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.erc
+*.log
+*_sklib.py
+hw/*-backups/
+hw/fp-info-cache
+hw/*.kicad_prl
