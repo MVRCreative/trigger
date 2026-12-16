@@ -226,11 +226,12 @@ for side in range(4):
         L.append(f'  (pad "{n}" smd roundrect (at {x:.3f} {y:.3f}) (size {w} {h}) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))')
         n += 1
 for name, (x, y) in {"A1": (-1.6, -1.6), "A2": (-1.6, 1.6), "A3": (1.6, 1.6), "A4": (1.6, -1.6)}.items():
-    L.append(f'  (pad "{name}" smd rect (at {x} {y}) (size 0.25 0.25) (layers "F.Cu" "F.Paste" "F.Mask"))')
+    L.append(f'  (pad "{name}" smd rect (at {x} {y}) (size 0.25 0.25) (layers "F.Cu" "F.Paste" "F.Mask") (solder_mask_margin 0))')
 L.append('  (pad "25" smd rect (at 0 0) (size 2.1 2.1) (layers "F.Cu" "F.Mask"))')
 for px in (-0.5, 0.5):
     for py in (-0.5, 0.5):
         L.append(f'  (pad "25" smd rect (at {px} {py}) (size 0.85 0.85) (layers "F.Paste"))')
+L.insert(3, "  (solder_mask_margin 0.02)")
 L += [rect("F.Fab", 4, 4, 0.1), rect("F.CrtYd", 4.9, 4.9)]
 write_fp("TI_VQFN-24-1EP_4x4mm_P0.5mm_CornerPins", L)
 

@@ -183,7 +183,7 @@
 			)
 		)
 	)
-	(text "Audio: TAC5112 codec, mic, line \nout"
+	(text "Audio: TAC5112 codec, mic, XLR \nline out with phantom protection"
 		(exclude_from_sim no)
 		(at 182.00 73.00 0)
 		(effects
@@ -236,7 +236,7 @@
 			)
 		)
 	)
-	(text "Sensors: ADPD4100 optical front \nend, accelerometer"
+	(text "Sensors: ADPD4100 optical front \nend, IR head pigtails, \naccelerometer"
 		(exclude_from_sim no)
 		(at 257.00 73.00 0)
 		(effects

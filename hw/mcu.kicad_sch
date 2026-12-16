@@ -10096,8 +10096,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0ade565f-87d7-5d46-9651-88a122f63481")
-		(property "Reference" "C41"
+		(uuid "6fd6548c-aa1d-503e-91b5-c105aa3d0478")
+		(property "Reference" "C45"
 			(at 147.85 251.83 0)
 			(effects
 				(font
@@ -10143,15 +10143,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "d93e1533-b40e-562e-85be-de01c225198e")
+			(uuid "d27ef7d8-336f-50c1-9caf-347113e9ec47")
 		)
 		(pin "2"
-			(uuid "6285dc1f-3700-5eeb-a084-a9be079073af")
+			(uuid "8417a686-b49e-5a53-b9b6-786cf43f99ae")
 		)
 		(instances
 			(project "trigger"
 				(path "/54f586bd-67a4-52ad-97ec-53f38bcd4ed6/b3d0116f-708c-5eac-9230-082b9e462a3d"
-					(reference "C41")
+					(reference "C45")
 					(unit 1)
 				)
 			)
@@ -10299,8 +10299,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cec48dd5-af31-5e83-88c5-5e75d43f9a50")
-		(property "Reference" "C42"
+		(uuid "c5e1c799-5220-595f-a0b9-f5805d154d99")
+		(property "Reference" "C46"
 			(at 158.01 251.83 0)
 			(effects
 				(font
@@ -10346,15 +10346,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "99e0f906-f579-5b0b-9e5f-fd54b6802479")
+			(uuid "af24370e-93ae-5ad0-9451-e1891e7bc8c3")
 		)
 		(pin "2"
-			(uuid "63c6b0a0-0f48-54d1-805c-4f6cbe932c24")
+			(uuid "96ce96b5-c015-5069-ad4d-33e0035c3557")
 		)
 		(instances
 			(project "trigger"
 				(path "/54f586bd-67a4-52ad-97ec-53f38bcd4ed6/b3d0116f-708c-5eac-9230-082b9e462a3d"
-					(reference "C42")
+					(reference "C46")
 					(unit 1)
 				)
 			)
@@ -10502,8 +10502,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fb9fa5a9-3637-504e-adcd-4af0ae648115")
-		(property "Reference" "C43"
+		(uuid "7ef34f8c-94fd-51e0-b8d3-e1887866c70c")
+		(property "Reference" "C47"
 			(at 46.25 274.69 0)
 			(effects
 				(font
@@ -10549,15 +10549,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "1b62bc08-e1f0-5f16-91a8-88b8e2c20b75")
+			(uuid "5934ed6b-a2e7-5491-b4fd-3162e0e14cbc")
 		)
 		(pin "2"
-			(uuid "4ff8c60d-7586-57ef-84d9-e32f7ff0cc98")
+			(uuid "7940b797-3713-5566-bd66-84d0d455506d")
 		)
 		(instances
 			(project "trigger"
 				(path "/54f586bd-67a4-52ad-97ec-53f38bcd4ed6/b3d0116f-708c-5eac-9230-082b9e462a3d"
-					(reference "C43")
+					(reference "C47")
 					(unit 1)
 				)
 			)
@@ -10705,8 +10705,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "763851a5-739f-50d0-8a4c-75629342283c")
-		(property "Reference" "C44"
+		(uuid "b9fb062f-d105-578a-bacb-cc3629d27408")
+		(property "Reference" "C48"
 			(at 56.41 274.69 0)
 			(effects
 				(font
@@ -10752,15 +10752,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "5032bbb6-641e-5267-8ff4-4833d0e23b67")
+			(uuid "8e5de35d-6e8a-566f-96d0-2b43f303c309")
 		)
 		(pin "2"
-			(uuid "b55f22f2-8777-5a98-97bb-7bd4e95c843c")
+			(uuid "765fa952-09fd-510c-9cc1-60271a56fb56")
 		)
 		(instances
 			(project "trigger"
 				(path "/54f586bd-67a4-52ad-97ec-53f38bcd4ed6/b3d0116f-708c-5eac-9230-082b9e462a3d"
-					(reference "C44")
+					(reference "C48")
 					(unit 1)
 				)
 			)
@@ -10908,8 +10908,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0e9c14fc-b62f-549f-a81b-5c538b2f3f0a")
-		(property "Reference" "C45"
+		(uuid "4819f943-4f2f-51a1-b784-ba5112c655e2")
+		(property "Reference" "C49"
 			(at 66.57 274.69 0)
 			(effects
 				(font
@@ -10955,15 +10955,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "dbc57467-8684-5130-bdf4-b699d9883e6a")
+			(uuid "56580a7a-f13a-5447-9fb9-30f9218403a4")
 		)
 		(pin "2"
-			(uuid "bc1aba60-7760-51bb-b99e-21fae1515f5d")
+			(uuid "905c8096-e20b-568d-97f8-76243eea84a5")
 		)
 		(instances
 			(project "trigger"
 				(path "/54f586bd-67a4-52ad-97ec-53f38bcd4ed6/b3d0116f-708c-5eac-9230-082b9e462a3d"
-					(reference "C45")
+					(reference "C49")
 					(unit 1)
 				)
 			)
@@ -11111,8 +11111,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "19c0d6f1-aa9a-5db5-8b1a-78207c923fd0")
-		(property "Reference" "C48"
+		(uuid "4cde6a8c-9793-5896-88b3-53531db73d65")
+		(property "Reference" "C52"
 			(at 76.73 274.69 0)
 			(effects
 				(font
@@ -11158,15 +11158,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "cd9469a7-48dc-5e28-b2c3-d3eb39ef6d7d")
+			(uuid "3b88487f-4dd3-55c2-89e3-b01920180ca7")
 		)
 		(pin "2"
-			(uuid "6b9041b3-4c47-520f-8f1b-ea5827231a00")
+			(uuid "1e7bc480-3a31-5018-ba24-a3a508b378ff")
 		)
 		(instances
 			(project "trigger"
 				(path "/54f586bd-67a4-52ad-97ec-53f38bcd4ed6/b3d0116f-708c-5eac-9230-082b9e462a3d"
-					(reference "C48")
+					(reference "C52")
 					(unit 1)
 				)
 			)
@@ -11314,8 +11314,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "beeddda5-2cd7-5f83-a81b-f89f949ee0a1")
-		(property "Reference" "C49"
+		(uuid "649dc0d9-b515-5d35-beee-1dfef9f9a3c6")
+		(property "Reference" "C53"
 			(at 86.89 274.69 0)
 			(effects
 				(font
@@ -11361,15 +11361,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "95f32993-b8eb-5313-b1d6-c3f05d77e989")
+			(uuid "c28bae78-62b6-5bbb-b7c9-a571b578ce33")
 		)
 		(pin "2"
-			(uuid "dc0da239-9bbf-560d-9b7f-deaf22ffae41")
+			(uuid "8ef2ebd9-5328-5b13-80c9-16f37be8a7bd")
 		)
 		(instances
 			(project "trigger"
 				(path "/54f586bd-67a4-52ad-97ec-53f38bcd4ed6/b3d0116f-708c-5eac-9230-082b9e462a3d"
-					(reference "C49")
+					(reference "C53")
 					(unit 1)
 				)
 			)
@@ -15232,8 +15232,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "13502116-8bc2-5cd7-9df4-2d47bf24c2fe")
-		(property "Reference" "R22"
+		(uuid "5eaf917c-fcad-5eec-bc0f-4453e8e658b5")
+		(property "Reference" "R23"
 			(at 133.35 144.05 90)
 			(effects
 				(font
@@ -15268,15 +15268,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "c66fa0e3-dad3-591d-8de9-6694311fcc7c")
+			(uuid "df1331db-6f93-5950-b93b-ffecceb5332d")
 		)
 		(pin "2"
-			(uuid "5f9fcfe2-31fc-5a26-84d3-ee24aea0787f")
+			(uuid "b469756a-959c-5fb8-8188-39906fbf01c7")
 		)
 		(instances
 			(project "trigger"
 				(path "/54f586bd-67a4-52ad-97ec-53f38bcd4ed6/b3d0116f-708c-5eac-9230-082b9e462a3d"
-					(reference "R22")
+					(reference "R23")
 					(unit 1)
 				)
 			)
@@ -17902,7 +17902,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_1.00mm:PinHeader_1x03_P1.00mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_1.00mm:PinHeader_1x03_P1.00mm_Vertical_SMD_Pin1Left"
 			(at 49.53 392.43 0)
 			(effects
 				(font

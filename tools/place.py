@@ -143,23 +143,29 @@ FIXED = {
     "L3": (16.0, 15.5, 0, "F"),      # Balletto core buck inductor
     "Y1": (11.5, 4.0, 0, "F"),
     "Y2": (20.5, 4.0, 0, "F"),
-    "U7": (21.5, 16.5, 0, "F"),      # reset supervisor
-    "U4": (25.5, 14.0, 90, "F"),     # ADPD4100, near IR connector
-    "U3": (32.5, 9.5, 0, "F"),       # TAC5112 codec
-    "MK1": (39.5, 6.0, 0, "F"),      # mic, port hole through board
-    "U5": (43.5, 14.0, 0, "F"),      # accelerometer
-    "U6": (28.0, 10.0, 90, "B"),     # flash on the back
-    "U2": (52.0, 10.0, 0, "F"),      # nPM1300
-    "L1": (48.0, 15.0, 90, "F"),
-    "L2": (56.0, 15.0, 90, "F"),
-    "D1": (58.3, 4.5, 0, "F"),       # USB ESD
+    "U7": (21.5, 16.8, 0, "F"),      # reset supervisor
+    # middle band, between the two rows of pigtail connectors
+    "MK1": (27.2, 10.6, 0, "F"),     # on-board mic, port hole through board
+    "U5": (30.8, 10.0, 0, "F"),      # accelerometer
+    "U4": (35.0, 10.0, 90, "F"),     # ADPD4100, under the IR connectors
+    "U3": (41.0, 10.0, 0, "F"),      # TAC5112 codec
+    "L1": (46.3, 10.0, 90, "F"),
+    "U2": (51.3, 10.0, 0, "F"),      # nPM1300
+    "L2": (56.3, 10.0, 90, "F"),
+    "U6": (36.5, 10.0, 90, "B"),     # flash on the back, clear of the mic port
+    "D1": (61.0, 3.8, 0, "B"),       # USB ESD
     "J1": (66.3, 10.0, 90, "F"),     # USB-C, mouth out the right edge
     "J2": (58.5, 10.0, 270, "B"),    # battery, back side
-    "J3": (40.0, 10.0, 0, "B"),      # TC2030 programming pads, back side
-    "J4": (47.0, 10.0, 90, "B"),     # SEUART header, back side
-    "J5": (46.0, 3.4, 180, "F"),     # audio out to XLR carrier, top edge
-    "J6": (28.0, 3.4, 180, "F"),     # IR heads, top edge
-    "J7": (35.0, 16.6, 0, "F"),      # knob + LEDs, bottom edge
+    "J3": (23.4, 10.0, 90, "B"),     # TC2030 pads, back side; its alignment holes need a clear spot on top too
+    "J4": (47.5, 10.0, 90, "B"),     # SEUART header, back side
+    # top edge: IR sensor pigtails (JST GH, cables exit the top edge)
+    "J6": (29.6, 3.6, 180, "F"),     # IR head 1 (rim)
+    "J8": (40.6, 3.6, 180, "F"),     # IR head 2 (centre)
+    "J9": (51.6, 3.6, 180, "F"),     # IR head 3 (spare)
+    # bottom edge: knob/LEDs, mic option, XLR
+    "J7": (31.0, 16.6, 0, "F"),      # knob + LEDs (JST SH)
+    "J10": (43.4, 16.4, 0, "F"),     # off-board mic option
+    "J5": (53.2, 16.4, 0, "F"),      # XLR pigtail
     "SW1": (63.0, 17.4, 0, "B"),     # wake button, bottom edge
 }
 
@@ -198,7 +204,7 @@ def overlaps(fp, side):
         o = fps.get(r)
         if o is None or o is fp:
             continue
-        if r == "J1" or r == "J3" or r == "MK1" or o.IsFlipped() == (side == "B"):
+        if r in ("J1", "J3", "MK1", "SW1", "J4") or o.IsFlipped() == (side == "B"):
             if b.Intersects(bbox(o)):
                 return True
     return False

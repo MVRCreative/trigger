@@ -194,14 +194,14 @@ FLAG_NETS = ["GND", "+1V8", "+3V3", "VBAT", "VBUS"] + sorted(n for n in nets if 
 PAGES = [
     ("power", "Power: USB-C, charger/PMIC, battery"),
     ("mcu", "MCU: Balletto B1, clocks, radio, flash, debug"),
-    ("audio", "Audio: TAC5112 codec, mic, line out"),
-    ("sensors", "Sensors: ADPD4100 optical front end, accelerometer"),
+    ("audio", "Audio: TAC5112 codec, mic, XLR line out with phantom protection"),
+    ("sensors", "Sensors: ADPD4100 optical front end, IR head pigtails, accelerometer"),
     ("ui", "User interface: knob and LEDs"),
 ]
 MAIN_PAGE = {"U2": "power", "J1": "power", "D1": "power", "J2": "power", "SW1": "power",
              "U1": "mcu", "U6": "mcu", "U7": "mcu", "J3": "mcu", "J4": "mcu", "AE1": "mcu",
              "U3": "audio", "MK1": "audio", "J5": "audio",
-             "U4": "sensors", "U5": "sensors", "J6": "sensors",
+             "U4": "sensors", "U5": "sensors", "J6": "sensors", "J8": "sensors", "J9": "sensors", "J10": "audio",
              "J7": "ui"}
 BIG = {"GND", "+1V8", "VSYS", "VBAT"}
 

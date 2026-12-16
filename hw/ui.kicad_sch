@@ -1880,8 +1880,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "64d3862d-a4c1-5e61-8547-2f654a5242e8")
-		(property "Reference" "R23"
+		(uuid "dfd1ba4e-f653-525b-aa4f-2b8a6a61e1d6")
+		(property "Reference" "R24"
 			(at 91.44 42.45 90)
 			(effects
 				(font
@@ -1916,15 +1916,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "977bfbb4-c1f5-55d5-8f4c-a66aa7ba97d7")
+			(uuid "77522414-4a98-5e3d-8ed1-64a7f27e5839")
 		)
 		(pin "2"
-			(uuid "24cc8c03-364e-5551-ad6f-048fd04a78cc")
+			(uuid "7fde2b96-67bd-5d53-8915-2f3f28966ee0")
 		)
 		(instances
 			(project "trigger"
 				(path "/54f586bd-67a4-52ad-97ec-53f38bcd4ed6/d3873482-fc7e-5a6f-b99d-88b27a62eb8a"
-					(reference "R23")
+					(reference "R24")
 					(unit 1)
 				)
 			)
@@ -2038,8 +2038,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "685b66c1-e334-5333-8b73-380989266fce")
-		(property "Reference" "R24"
+		(uuid "734d636a-4055-5c72-80f2-b66f9a09e782")
+		(property "Reference" "R25"
 			(at 91.44 52.61 90)
 			(effects
 				(font
@@ -2074,15 +2074,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "c5e4b2eb-56bf-5ae5-b50d-439cc64bbc43")
+			(uuid "1f4b650f-a7b6-5da4-80b8-46d0a380c4ac")
 		)
 		(pin "2"
-			(uuid "cc6aecaf-4e8d-5be7-8288-98cd6704c8c2")
+			(uuid "b4f6f73d-40f6-5907-b30d-1b66887cec51")
 		)
 		(instances
 			(project "trigger"
 				(path "/54f586bd-67a4-52ad-97ec-53f38bcd4ed6/d3873482-fc7e-5a6f-b99d-88b27a62eb8a"
-					(reference "R24")
+					(reference "R25")
 					(unit 1)
 				)
 			)
@@ -2196,8 +2196,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1f70a208-f124-5b35-928d-f59e235b0124")
-		(property "Reference" "R25"
+		(uuid "f2bb6abb-90d8-562d-9c0f-01c2390331f2")
+		(property "Reference" "R26"
 			(at 91.44 62.77 90)
 			(effects
 				(font
@@ -2232,15 +2232,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "5edfce8d-841f-59b8-83f0-cb7bf11af50d")
+			(uuid "ec6bad35-4872-5518-b683-21e3bca853b6")
 		)
 		(pin "2"
-			(uuid "145234e1-3720-560d-bb21-681bd08f2478")
+			(uuid "0882fbeb-2327-52ef-8061-e78fe62ff2d7")
 		)
 		(instances
 			(project "trigger"
 				(path "/54f586bd-67a4-52ad-97ec-53f38bcd4ed6/d3873482-fc7e-5a6f-b99d-88b27a62eb8a"
-					(reference "R25")
+					(reference "R26")
 					(unit 1)
 				)
 			)

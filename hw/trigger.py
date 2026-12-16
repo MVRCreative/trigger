@@ -286,7 +286,7 @@ tc[4] += swclk
 tc[5] += gnd
 tc[6] += NC
 j_se = Part("Connector_Generic", "Conn_01x03", ref="J4", value="SEUART 1V8",
-            footprint="Connector_PinHeader_1.00mm:PinHeader_1x03_P1.00mm_Vertical")
+            footprint="Connector_PinHeader_1.00mm:PinHeader_1x03_P1.00mm_Vertical_SMD_Pin1Left")
 j_se[1] += se_tx
 j_se[2] += se_rx
 j_se[3] += gnd
@@ -355,12 +355,30 @@ C("1u C0G/film-like low-Vcoeff", mp, cod["IN1P"], fp=C0603)
 C("1u C0G/film-like low-Vcoeff", mm, cod["IN1M"], fp=C0603)
 nc(cod["IN2P"], cod["IN2M"])   # spare input; bring out on rev 1 if wanted
 
-# Balanced outputs to the XLR/carrier connector (phantom protection on carrier)
+# Balanced line out (OUT1) to the XLR pigtail. The XLR jack can land on a mixer or interface mic input
+# with 48 V phantom switched on, so the protection lives on this board:
+#   codec OUTx -> series R (47R, or pad values) -> Schottky clamps to AVDD/GND -> 2x 10u/100V DC block
+#   -> 58 V bidirectional TVS + 1M bleed at the connector.
 outs = {}
-for ch in ("OUT1P", "OUT1M", "OUT2P", "OUT2M"):
-    n = Net("AUD_" + ch)
-    R("47R", cod[ch], n, note="output build-out resistor")
-    outs[ch] = n
+for ch, leg in (("OUT1P", "HOT"), ("OUT1M", "COLD")):
+    a = Net("AUD_" + ch)
+    R("47R", cod[ch], a, note="build-out; raise to ~680R with the pad shunt fitted for a -20 dB mic-level pad")
+    cl = Part("Diode", "BAT54S", value="BAT54S", footprint="Package_TO_SOT_SMD:SOT-23")
+    cl.fields["Note"] = f"XLR {leg}: clamps phantom hot-plug transients to AVDD/GND on the codec side"
+    cl["A"] += gnd
+    cl["K"] += avdd
+    cl["COM"] += a
+    x = Net("XLR_" + leg)
+    C("10u/100V X7R", a, x, fp=C1210, note="phantom DC block (100 V). X7R loses ~50% at 48 V bias")
+    C("10u/100V X7R", a, x, fp=C1210, note="second block cap: keeps the corner under ~20 Hz into a 1.2k mic input with phantom on")
+    R("1M", x, gnd, note="discharges the block cap when unplugged")
+    tvs = Part("Device", "D_TVS", value="SMF58CA", footprint="Diode_SMD:D_SOD-123F")
+    tvs.fields["Note"] = "58 V standoff bidirectional TVS (phantom max 52.8 V)"
+    tvs[1] += x
+    tvs[2] += gnd
+    outs[leg] = x
+R("DNP", outs["HOT"], outs["COLD"], note="pad shunt: fit ~150R with 680R series for -20 dB into mic inputs")
+nc(cod["OUT2P"], cod["OUT2M"])   # second output unused on rev 0
 
 # ------------------------------------------------------------------ Optical AFE ADPD4100
 ad = Part(TRG, "ADPD4100BCBZR7", ref="U4")
@@ -396,6 +414,15 @@ nc(ad["LED1B"], ad["LED2B"], ad["LED3B"], ad["LED4A"], ad["LED4B"],
    ad["IN4"], ad["IN5"], ad["IN6"], ad["IN7"], ad["IN8"], ad["VC2"])
 vc1 = Net("PD_BIAS_VC1")
 ad["VC1"] += vc1
+# ESD on the off-board sensor lines (each head is on a pigtail). LED cathode lines are low impedance: fitted.
+# Photodiode lines feed a nA-level TIA, so their ESD diodes are DNP until leakage is measured.
+ESD = "Diode_SMD:D_SOD-923"
+for z, (k, a) in ir_nets.items():
+    for net, fitted in ((k, True), (a, False)):
+        e = Part("Device", "D_TVS", value="ESD 5V 0.5pF" if fitted else "DNP ESD 5V low-leakage", footprint=ESD)
+        e.fields["Note"] = f"IR{z} pigtail ESD" + ("" if fitted else " (DNP: check leakage vs photodiode current first)")
+        e[1] += net
+        e[2] += gnd
 
 # ------------------------------------------------------------------ Accelerometer LIS2DW12 (I2C)
 acc = Part(TRG, "LIS2DW12TR", ref="U5")
@@ -427,18 +454,23 @@ for b1pin, flpin, name in (("P0_2", "CS_N", "FLASH_CS_N"), ("P4_2", "CLK", "FLAS
     fl[flpin] += n
 R("10k", fl["CS_N"], v1v8)
 
-# ------------------------------------------------------------------ Carrier connectors (rev 0: JST-SH)
-# J5 XLR / audio: OUT1P, OUT1M, GND, OUT2P, OUT2M, GND
-j_aud = Part("Connector_Generic_MountingPin", "Conn_01x06_MountingPin", ref="J5", value="AUDIO OUT (to XLR via phantom protection)",
-             footprint="Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal")
-for i, n in enumerate((outs["OUT1P"], outs["OUT1M"], gnd, outs["OUT2P"], outs["OUT2M"], gnd), start=1):
-    j_aud[i] += n
-# J6 IR heads: VLED, IR1_K, IR1_A, IR2_K, IR2_A, IR3_K, IR3_A, VC1
-j_ir = Part("Connector_Generic_MountingPin", "Conn_01x08_MountingPin", ref="J6", value="IR HEADS",
-            footprint="Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal")
-for i, n in enumerate((vled, ir_nets[1][0], ir_nets[1][1], ir_nets[2][0], ir_nets[2][1],
-                       ir_nets[3][0], ir_nets[3][1], vc1), start=1):
-    j_ir[i] += n
+# ------------------------------------------------------------------ Pigtail connectors
+# Off-board parts plug in with JST GH (1.25 mm, white, positive latch: holds under drum-shell vibration
+# where friction-lock PH/XH can walk out). Right-angle SMD so cables leave along the board.
+GH = "Connector_JST:JST_GH_SM{n:02d}B-GHS-TB_1x{n:02d}-1MP_P1.25mm_Horizontal"
+def gh(ref, value, pins):
+    j = Part("Connector_Generic_MountingPin", f"Conn_01x{len(pins):02d}_MountingPin", ref=ref, value=value,
+             footprint=GH.format(n=len(pins)))
+    for i, n in enumerate(pins, start=1):
+        j[i] += n
+    return j
+# J5 XLR pigtail: pin numbers match XLR (1 shield/ground, 2 hot, 3 cold)
+j_aud = gh("J5", "XLR OUT", (gnd, outs["HOT"], outs["COLD"]))
+# J6/J8/J9 IR heads: 1 VLED (LED anode), 2 LED cathode, 3 photodiode anode, 4 photodiode cathode (VC1 bias), 5 GND/drain
+j_ir = [gh(ref, f"IR HEAD {z} ({name})", (vled, ir_nets[z][0], ir_nets[z][1], vc1, gnd))
+        for ref, z, name in (("J6", 1, "rim"), ("J8", 2, "centre"), ("J9", 3, "spare"))]
+# J10 off-board mic option: fit either MK1 (on board) or a mic pigtail here, not both
+j_mic = gh("J10", "MIC (off-board option)", (micbias, mp, mm, gnd))
 # J7 knob + LEDs: ENC_A, ENC_B, ENC_SW, LED_DIN, PMIC_LED1, PMIC_LED2, VSYS, GND
 enc_a, enc_b, enc_sw, led_din = Net("ENC_A"), Net("ENC_B"), Net("ENC_SW"), Net("LED_DIN")
 u["P4_0"] += enc_a     # UT0_T0_A (QEC, function 4)
@@ -452,7 +484,7 @@ j_ui = Part("Connector_Generic_MountingPin", "Conn_01x08_MountingPin", ref="J7",
 for i, n in enumerate((enc_a, enc_b, enc_sw, led_din, led1, led2, vsys, gnd), start=1):
     j_ui[i] += n
 
-for j in (j_bat, j_aud, j_ir, j_ui):
+for j in [j_bat, j_aud, j_ui, j_mic] + j_ir:
     for pin in j.pins:
         if pin.num == "MP":
             pin += gnd
