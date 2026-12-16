@@ -76,6 +76,17 @@ Flex I/O (P1_3 to P1_7, P15_0) is unused, so VDD_IO_FLEX is left floating. MIPI 
 5. **RF test point:** Alif uses a U.FL switch (MM8130-2600) between the two matching networks. It is left out here to save space. Add a test pad or the switch if you plan to do conducted RF testing.
 6. Firmware notes: set TAC5112 MICBIAS to 2.75 V before enabling the mic path; enable +3V3_USB only after boot; the flex I/O rail is unused.
 
+## Schematic (Dec 16)
+
+- The schematic has a cover page plus five pages: power, MCU, audio, sensors, and user interface.
+- Every pin has a short wire to a power symbol or a global net label, so pages connect by net name.
+- Decoupling capacitors sit in a row under the chip they serve, and other passives are in a grid beside it.
+- SKiDL's auto-named nets (N$1 and so on) get readable names from the chip pin they touch, for example U1_HFXO_P and U3_OUT1P.
+- Checks:
+  - The netlist exported from this schematic matches the SKiDL netlist exactly: 103 parts and 99 multi-pin nets.
+  - KiCad 9 ERC shows 0 errors.
+  - The board footprints link to the schematic symbols, and the PCB parity check shows 0 errors.
+
 ## Layout status (first pass, Dec 16)
 
 - The board is 70 x 20 mm with 4 layers. Layer 2 is a solid GND pour. Rules use JLCPCB 4-layer limits: 0.1 mm track and space, 0.3/0.15 mm vias. Escaping the BGA needs via-in-pad.

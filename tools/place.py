@@ -28,7 +28,9 @@ def parse_netlist(path):
         ref = re.match(r'"([^"]+)"', blk).group(1)
         val = re.search(r'\(value "([^"]*)"\)', blk)
         fp = re.search(r'\(footprint "([^"]+)"\)', blk)
-        comps[ref] = {"value": val.group(1) if val else "", "fp": fp.group(1) if fp else None}
+        sp = re.search(r'\(sheetpath \(names "[^"]*"\) \(tstamps "([^"]*)"\)\) \(tstamps "([^"]+)"\)', blk)
+        comps[ref] = {"value": val.group(1) if val else "", "fp": fp.group(1) if fp else None,
+                      "path": (sp.group(1).rstrip("/") + "/" + sp.group(2)) if sp else None}
     nets = {}
     for blk in s[s.index("(nets"):].split("(net (code ")[1:]:
         name = re.search(r'\(name "([^"]*)"\)', blk).group(1)
@@ -37,7 +39,12 @@ def parse_netlist(path):
     return comps, nets
 
 
-comps, nets = parse_netlist(os.path.join(HW, "trigger.net"))
+# netlist exported by KiCad from the generated schematic (carries symbol links), falling back to SKiDL's
+NETFILE = os.path.join(HW, "trigger_sch.net")
+if not os.path.exists(NETFILE):
+    NETFILE = os.path.join(HW, "trigger.net")
+comps, nets = parse_netlist(NETFILE)
+comps = {r: c for r, c in comps.items() if not r.startswith("#")}
 
 # ------------------------------------------------------------------ board
 board = pcbnew.BOARD()
@@ -110,10 +117,18 @@ for ref, c in sorted(comps.items()):
         continue
     fp = load_fp(c["fp"])
     fp.SetReference(ref)
+    if c.get("path"):
+        fp.SetPath(pcbnew.KIID_PATH(c["path"]))
     fp.SetValue(c["value"])
     fp.Value().SetVisible(False)
-    fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.5), mm(0.5)))
-    fp.Reference().SetTextThickness(mm(0.08))
+    fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+    fp.Reference().SetTextThickness(mm(0.12))
+    if re.match(r"(R|C|L|FB)\d", ref):
+        fp.Reference().SetLayer(pcbnew.F_Fab)      # dense passives: refdes on the assembly drawing, not silk
+        fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.4), mm(0.4)))
+        fp.Reference().SetTextThickness(mm(0.06))
+    if c["value"].upper().startswith("DNP"):
+        fp.SetDNP(True)
     board.Add(fp)
     for pad in fp.Pads():
         n = pin_net.get((ref, pad.GetNumber()))

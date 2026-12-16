@@ -464,13 +464,6 @@ for p in u.pins:
         p += NC
 
 if __name__ == "__main__":
+    # The netlist is the hand-off. The readable schematic pages are drawn from it by tools/gen_sch.py,
+    # and the board by tools/place.py (see README).
     generate_netlist(file_=os.path.join(HERE, "trigger.net"))
-    # Schematic-only power flags (rails sourced through inductors, ferrites, resistors or the battery).
-    # Added after the netlist so they never reach the PCB.
-    for n in (v1v8, v3v3, vbat, vbus, lna, sx, trx, avdd, gnd):
-        pf = Part("power", "PWR_FLAG")
-        pf[1] += n
-    try:
-        generate_schematic(filepath=HERE, top_name="trigger", title="Trigger brain board rev 0 (draft)", mode="labels", seed=1)
-    except Exception as e:  # schematic drawing is best-effort; the netlist is the source of truth
-        print("schematic generation failed:", repr(e))
