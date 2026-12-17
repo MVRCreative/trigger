@@ -119,10 +119,10 @@ R("330k 1%", pm["VSET2"], gnd, note="BUCK2 = 3.3 V (dropout below ~3.4 V battery
 pm["LSIN1/VINLDO1"] += v3v3
 pm["LSOUT1/VOUTLDO1"] += v3v3_usb
 C("2.2u", v3v3_usb, fp=C0603)
-# LS2 switches the IR-head LED supply so the off-board heads can be powered down completely
-vled_sw = Net("VLED_SW")
+# LS2 switches battery to the sensor-head LDO, so the off-board heads power down completely in standby
+head_sw = Net("HEAD_SW")
 pm["LSIN2/VINLDO2"] += vbat
-pm["LSOUT2/VOUTLDO2"] += vled_sw
+pm["LSOUT2/VOUTLDO2"] += head_sw
 C("1u", vbat, note="LS2 input")
 
 pm["VDDIO"] += v1v8
@@ -312,8 +312,7 @@ R("4.7k", sda, v1v8)
 R("4.7k", scl, v1v8)
 
 # Interrupts / GPIO
-adpd_int, acc_int, codec_irq = Net("ADPD_INT"), Net("ACC_INT1"), Net("CODEC_IRQ")
-u["P0_4"] += adpd_int
+acc_int, codec_irq = Net("ACC_INT1"), Net("CODEC_IRQ")
 u["P0_5"] += acc_int
 u["P0_6"] += pmic_int
 u["P4_4"] += codec_irq
@@ -336,9 +335,7 @@ C("100n", cod["DREG"])
 C("10u", cod["DREG"], fp=C0603)
 cod["VREF"] += Net("CODEC_VREF")
 C("1u", cod["VREF"])
-micbias = Net("MICBIAS")
-cod["MICBIAS"] += micbias
-C("1u", micbias, note="MICBIAS set to 2.75 V in firmware: powers the mic (IM70A135 VDD max 3.0 V)")
+nc(cod["MICBIAS"])   # mics are now PDM digital, powered from +1V8
 cod["ADDR"] += gnd   # I2C address 0x50
 cod["VSS"] += gnd
 cod["VSS_EP"] += gnd
@@ -355,19 +352,21 @@ u["P2_7"] += i2s_fs
 u["P2_4"] += i2s_to_mcu
 u["P2_5"] += i2s_to_codec
 cod["GPIO1"] += codec_irq
-nc(cod["GPIO2"], cod["GPO1"], cod["GPI1"])
+pdm_clk, pdm_dat = Net("PDM_CLK"), Net("PDM_DATA")
+cod["GPO1"] += pdm_clk    # PDM clock out (GPO1 function set over I2C)
+cod["GPI1"] += pdm_dat    # PDM data in: 2 analog + 2 PDM record channels at once (TI TAC5112 product page)
+nc(cod["GPIO2"])
 
-# Gating mic, differential into IN1
-mic = Part(TRG, "IM70A135V01", ref="MK1")
-mic["VDD"] += micbias
-C("100n", micbias, note="at mic VDD pin")
+# Gating mic: Infineon IM69D130 PDM (130 dB SPL AOP), left channel of the codec PDM pair.
+# The optional off-board mic on J10 shares CLK/DATA as the right channel (its SELECT tied high on its own board).
+mic = Part("Sensor_Audio", "IM69D130", ref="MK1", footprint="Sensor_Audio:Infineon_PG-LLGA-5-1")
+mic["VDD"] += v1v8
+C("100n", mic["VDD"], note="at mic VDD pin")
 mic["GND"] += gnd
-mp, mm = Net("MIC_P"), Net("MIC_M")
-mic["OUT+"] += mp
-mic["OUT-"] += mm
-C("1u C0G/film-like low-Vcoeff", mp, cod["IN1P"], fp=C0603)
-C("1u C0G/film-like low-Vcoeff", mm, cod["IN1M"], fp=C0603)
-nc(cod["IN2P"], cod["IN2M"])   # spare input; bring out on rev 1 if wanted
+mic["SELECT"] += gnd
+mic["CLOCK"] += pdm_clk
+mic["DATA"] += pdm_dat
+R("100k", pdm_dat, gnd, note="PDM data keeper: both mics tri-state their idle half-cycle")
 
 # Balanced line out (OUT1) to the XLR pigtail. The XLR jack can land on a mixer or interface mic input
 # with 48 V phantom switched on. The codec-side clamps live on this board:
@@ -400,54 +399,52 @@ rt[2] += avdd
 # DC block caps, 58 V TVS, bleed and pad live on the XLR jack board (hw/xlr.py), so the pigtail never carries phantom DC
 nc(cod["OUT2P"], cod["OUT2M"])   # second output unused on rev 0
 
-# ------------------------------------------------------------------ Optical AFE ADPD4100
-ad = Part(TRG, "ADPD4100BCBZR7", ref="U4")
-for p in ("AVDD", "DVDD1", "DVDD2", "IOVDD"):
-    ad[p] += v1v8
-    C("100n", ad[p], note=f"ADPD {p}")
-C("10u", v1v8, fp=C0603, note="ADPD bulk")
-ad["VREF"] += Net("ADPD_VREF")
-C("1u", ad["VREF"])
-for p in ("AGND", "DGND", "IOGND", "LGND"):
-    ad[p] += gnd
-# SPI1 group B: P6_1 MISO, P6_2 MOSI, P6_3 SCLK, P6_4 SS0 (function 3)
-for b1pin, adpin, name in (("P6_1", "MISO", "ADPD_MISO"), ("P6_2", "MOSI", "ADPD_MOSI"),
-                           ("P6_3", "SCLK", "ADPD_SCLK"), ("P6_4", "CS_N", "ADPD_CS_N")):
-    n = Net(name)
-    u[b1pin] += n
-    ad[adpin] += n
-ad["GPIO0"] += adpd_int
-nc(ad["GPIO1"], ad["GPIO2"], ad["GPIO3"])
-# IR heads: LED anodes from VBAT (LEDxx pin stays < 3.6 V), cathodes to LED1A/LED2A/LED3A,
-# photodiode anodes to IN1/IN2/IN3, cathodes to VC1 bias. Zone 3 is a spare head.
-vled = Net("VLED")
-pf = Part("Device", "Polyfuse_Small", value="PTC 50mA hold", footprint="Fuse:Fuse_0603_1608Metric")
-pf.fields["Note"] = "off-board VLED: a pinched pigtail trips this, not the battery (LED pulses come from the 22u below)"
-pf[1] += vled_sw
-pf[2] += vled
-C("22u", vled, fp=C0805, note="LED pulse reservoir (size per ADPD Eq. 1)")
-ir_nets = {}
-for z, (ledpin, inpin) in enumerate((("LED1A", "IN1"), ("LED2A", "IN2"), ("LED3A", "IN3")), start=1):
-    k = Net(f"IR{z}_LED_K")
-    a = Net(f"IR{z}_PD_A")
-    ad[ledpin] += k
-    ad[inpin] += a
-    hp = Net(f"IR{z}_PD_HEAD")
-    R("100R", hp, a, note=f"IR{z} photodiode series R: limits ESD current into IN{z}; noise negligible vs TIA")
-    ir_nets[z] = (k, hp)
-nc(ad["LED1B"], ad["LED2B"], ad["LED3B"], ad["LED4A"], ad["LED4B"],
-   ad["IN4"], ad["IN5"], ad["IN6"], ad["IN7"], ad["IN8"], ad["VC2"])
-vc1 = Net("PD_BIAS_VC1")
-ad["VC1"] += vc1
-# ESD on the off-board sensor lines (each head is on a pigtail). LED cathode lines are low impedance: fitted.
-# Photodiode lines feed a nA-level TIA: fitted with a low-leakage part (<1 nA at 1 V) behind a 100R series R.
+# ------------------------------------------------------------------ Sensor-head interface (analog IR heads)
+# Each head (hw/irhead.py) runs a steady IR LED, a photodiode and a transimpedance amp, and sends line-level audio.
+# Standard head plug, JST GH 5-pin:  1 V_HEAD 2.8 V   2 SIG+   3 SIG- (head signal ground)   4 ID (single-wire)   5 GND
+# Heads 1 and 2 (rim, centre) go into the codec's two analog inputs at 48 kHz; head 3 (spare/aux) goes to a
+# Balletto analog input for hit detection and fusion. The ID chip tells firmware which kind of head is plugged in.
+v_head_raw, v_head = Net("V_HEAD_LDO"), Net("V_HEAD")
+ldo = Part(TRG, "TPS7A2028PDBVR", ref="U4")
+ldo["IN"] += head_sw
+ldo["EN"] += head_sw
+ldo["GND"] += gnd
+ldo["OUT"] += v_head_raw
+ldo["NC"] += NC
+C("1u", head_sw, note="LDO input")
+C("2.2u", v_head_raw, fp=C0603, note="LDO output (1 uF min)")
+pf = Part("Device", "Polyfuse_Small", value="PTC 100mA hold", footprint="Fuse:Fuse_0603_1608Metric")
+pf.fields["Note"] = "all heads share this: a pinched pigtail trips the fuse, not the battery. ~12 mA per head"
+pf[1] += v_head_raw
+pf[2] += v_head
+C("10u", v_head, fp=C0603, note="head supply reservoir")
 ESD = "Diode_SMD:D_SOD-923"
-for z, (k, a) in ir_nets.items():
-    for net, fitted in ((k, True), (a, False)):   # a = head-side PD net
-        e = Part("Device", "D_TVS", value="ESD 5V 0.5pF" if fitted else "ESD 5V low-leakage <1nA", footprint=ESD)
-        e.fields["Note"] = f"IR{z} pigtail ESD" + ("" if fitted else " (pick a part with <1 nA leakage, e.g. a low-leakage TVS; confirm vs PD current)")
-        e[1] += net
-        e[2] += gnd
+def esd(net, note):
+    e = Part("Device", "D_TVS", value="ESD 5V 0.5pF", footprint=ESD)
+    e.fields["Note"] = note
+    e[1] += net
+    e[2] += gnd
+CIN = "Capacitor_SMD:C_1206_3216Metric"
+head = {}
+id_pins = {1: "P6_1", 2: "P6_2", 3: "P6_3"}
+for z in (1, 2, 3):
+    sp, sm, idn = Net(f"HEAD{z}_SIG_P"), Net(f"HEAD{z}_SIG_M"), Net(f"HEAD{z}_ID")
+    esd(sp, f"head {z} SIG+")
+    esd(sm, f"head {z} SIG-")
+    esd(idn, f"head {z} ID")
+    if z in (1, 2):
+        for leg, net in (("P", sp), ("M", sm)):
+            C("1u C0G 25V (e.g. Murata GRM31C5C1E105)", net, cod[f"IN{z}{leg}"], fp=CIN,
+              note=f"AC coupling into codec IN{z}{leg}; C0G so drum hits don't come through as capacitor noise")
+    else:
+        a = Net("HEAD3_ADC")
+        R("1k", sp, a, note="head 3 to Balletto ANA_S4: anti-alias with the 1 nF")
+        C("1n C0G", a)
+        u["P0_4"] += a      # ANA_S4 (function 6): ADC input, 0-1.8 V; head output sits mid-rail of 2.8 V
+        R("0R", sm, gnd, note="head 3 signal ground")
+    u[id_pins[z]] += idn
+    R("200R", idn, v1v8, note="AT21CS01 single-wire pull-up: 130-200 ohm at 1.7 V (datasheet Table 3.3)")
+    head[z] = (sp, sm, idn)
 
 # ------------------------------------------------------------------ Accelerometer LIS2DW12 (I2C)
 acc = Part(TRG, "LIS2DW12TR", ref="U5")
@@ -491,11 +488,11 @@ def gh(ref, value, pins):
     return j
 # J5 XLR pigtail: pin numbers match XLR (1 shield/ground, 2 hot, 3 cold)
 j_aud = gh("J5", "XLR OUT", (gnd, outs["HOT"], outs["COLD"]))
-# J6/J8/J9 IR heads: 1 VLED (LED anode), 2 LED cathode, 3 photodiode anode, 4 photodiode cathode (VC1 bias), 5 GND/drain
-j_ir = [gh(ref, f"IR HEAD {z} ({name})", (vled, ir_nets[z][0], ir_nets[z][1], vc1, gnd))
-        for ref, z, name in (("J6", 1, "rim"), ("J8", 2, "centre"), ("J9", 3, "spare"))]
-# J10 off-board mic option: fit either MK1 (on board) or a mic pigtail here, not both
-j_mic = gh("J10", "MIC (off-board option)", (micbias, mp, mm, gnd))
+# J6/J8/J9 sensor heads, standard head plug: 1 V_HEAD, 2 SIG+, 3 SIG-, 4 ID, 5 GND
+j_ir = [gh(ref, f"HEAD {z} ({name})", (v_head, head[z][0], head[z][1], head[z][2], gnd))
+        for ref, z, name in (("J6", 1, "rim"), ("J8", 2, "centre"), ("J9", 3, "aux"))]
+# J10 off-board PDM mic (right channel; can be fitted together with MK1): 1 +1V8, 2 CLK, 3 DATA, 4 GND
+j_mic = gh("J10", "PDM MIC (off-board)", (v1v8, pdm_clk, pdm_dat, gnd))
 # J7 knob + LEDs: ENC_A, ENC_B, ENC_SW, LED_DIN, PMIC_LED1, PMIC_LED2, VSYS, GND
 enc_a, enc_b, enc_sw, led_din = Net("ENC_A"), Net("ENC_B"), Net("ENC_SW"), Net("LED_DIN")
 u["P4_0"] += enc_a     # UT0_T0_A (QEC, function 4)

@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "/w/hw/xlr.kicad_sch")
-    (date "2026-12-16T19:30:02+0000")
+    (date "2026-12-17T04:38:36+0000")
     (tool "Eeschema 9.0.9")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block

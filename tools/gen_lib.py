@@ -164,6 +164,19 @@ sup_r = [P(6, "~{RESET}", "open_collector")]
 symbols.append(sym("TPS389001DSER", "U", sup_l, sup_r, "Package_SON:WSON-6_1.5x1.5mm_P0.5mm",
                    "https://www.ti.com/lit/ds/symlink/tps3890.pdf", "TI TPS3890 adjustable supervisor, 1.15 V SENSE, +-1%, open-drain RESET"))
 
+# --- TI TPS7A2028PDBVR 2.8 V low-noise LDO, SOT-23-5 (datasheet DBV pin table: 1 IN, 2 GND, 3 EN, 4 NC, 5 OUT)
+ldo_l = [P(1, "IN", "power_in"), P(3, "EN", "input"), P(2, "GND", "power_in")]
+ldo_r = [P(5, "OUT", "power_out"), P(4, "NC", "no_connect")]
+symbols.append(sym("TPS7A2028PDBVR", "U", ldo_l, ldo_r, "Package_TO_SOT_SMD:SOT-23-5",
+                   "https://www.ti.com/lit/ds/symlink/tps7a20.pdf", "TI TPS7A20 300 mA LDO, 7 uVrms, fixed 2.8 V"))
+
+# --- Microchip AT21CS01 single-wire 1 Kbit EEPROM with 64-bit serial, SOT-23-3 (Table 1-1: 1 SI/O, 2 NC, 3 GND; VERIFY vs drawing)
+id_l = [P(1, "SI/O", "bidirectional"), P(3, "GND", "power_in")]
+id_r = [P(2, "NC", "no_connect")]
+symbols.append(sym("AT21CS01-STUM10", "U", id_l, id_r, "Package_TO_SOT_SMD:SOT-23",
+                   "https://ww1.microchip.com/downloads/en/DeviceDoc/AT21CS01-AT21CS11-Data-Sheet-DS20005857.pdf",
+                   "Microchip AT21CS01 single-wire EEPROM, 1.7-3.6 V, factory 64-bit serial: sensor-head ID"))
+
 # --- Johanson 2450AT43A100 chip antenna (2 terminals: feed, NC/mount)
 ant_l = [P(1, "FEED", "passive")]
 ant_r = [P(2, "NC", "passive")]
